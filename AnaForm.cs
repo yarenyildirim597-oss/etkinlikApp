@@ -8,6 +8,8 @@ using System.Windows.Forms;
 using System.Linq;
 using etkinlikApp.Data;
 using etkinlikApp.Models;
+using System.Drawing;
+using System.IO;
 
 namespace etkinlikApp
 {
@@ -19,6 +21,7 @@ namespace etkinlikApp
             this.Load += AnaForm_Load;
             btnFiltrele.Click += btnFiltrele_Click;
             btnTemizle.Click += btnTemizle_Click;
+
         }
 
 
@@ -26,6 +29,7 @@ namespace etkinlikApp
 
         private void AnaForm_Load(object sender, EventArgs e)
         {
+
             this.Text = "Etkinlik Uygulaması - Hoşgeldiniz " + (Oturum.GirişYapanKullanıcı != null ? Oturum.GirişYapanKullanıcı.KullaniciAdi : "Misafir");
 
 
@@ -35,7 +39,7 @@ namespace etkinlikApp
                 cmbKategori.Items.Add(ad);
             cmbKategori.SelectedIndex = 0;
 
-            // İlçe listesi (veriden otomatik)
+            // İlçe listesi
             cmbIlce.Items.Add("Tümü");
             var ilceler = EtkinlikDeposu.Etkinlikler.Select(x => x.Ilce).Distinct().OrderBy(x => x);
             foreach (string ilce in ilceler)
@@ -47,6 +51,7 @@ namespace etkinlikApp
             dtpBitis.Value = DateTime.Today.AddMonths(3);
 
             dgvEtkinlikler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
 
             Filtrele();
         }
@@ -78,6 +83,8 @@ namespace etkinlikApp
             sonuc = sonuc.Where(x => x.Tarih.Date >= bas && x.Tarih.Date <= bit);//tarih filtreleme
 
             dgvEtkinlikler.DataSource = sonuc.ToList();//sonuçları datagridview'e aktarma
+            KartlarıGöster(sonuc.ToList());//sonuçları kart olarak gösterme
+
         }
 
         private void btnFiltrele_Click(object sender, EventArgs e)
@@ -96,6 +103,129 @@ namespace etkinlikApp
             Filtrele();
         }
 
+        private void btnListemeEkleTiklandi_Click(object sender, EventArgs e)
+        {
+            if (Oturum.GirişYapanKullanıcı == null)
+            {
+                MessageBox.Show("Lütfen önce giriş yapın.");
+                return;
+            }
+
+            if (dgvEtkinlikler.CurrentRow == null)
+            {
+                MessageBox.Show("Lütfen bir etkinlik seçin.");
+                return;
+            }
+
+            Etkinlik secilenEtkinlik = (Etkinlik)dgvEtkinlikler.CurrentRow.DataBoundItem;
+
+            bool eklendiMi = ListeDeposu.ListeKaydiVarMi(Oturum.GirişYapanKullanıcı.Id, secilenEtkinlik.Id);
+
+            if (eklendiMi)
+            {
+                MessageBox.Show("Bu etkinlik zaten listenizde mevcut.");
+            }
+            else
+            {
+                ListeDeposu.ListeKaydiEkle(new ListeKaydi
+                {
+                    KullaniciId = Oturum.GirişYapanKullanıcı.Id,
+                    EtkinlikId = secilenEtkinlik.Id
+                });
+                MessageBox.Show("Etkinlik listenize eklendi.");
+            }
+
+        }
+
+        private void KartlarıGöster(List<Etkinlik> liste)
+        {
+            flpEtkinlikler.Controls.Clear();
+
+            foreach (Etkinlik etkinlik in liste)
+            {
+                Panel kart = KartOluştur(etkinlik);
+                flpEtkinlikler.Controls.Add(kart);
+            }
+
+        }
+
+        private Panel KartOluştur(Etkinlik etkinlik)
+        {
+            // Kart panelini oluştur
+            Panel kart = new Panel();
+            kart.BorderStyle = BorderStyle.FixedSingle;
+            kart.Width = 380;
+            kart.Height = 300;
+
+            // Kartın resmini oluştur
+            /*PictureBox pbResim = new PictureBox();
+            pbResim.Location = new Point(10, 10);
+            pbResim.Size = new Size(180, 120);
+            pbResim.SizeMode = PictureBoxSizeMode.StretchImage;
+            string resimYolu = Path.Combine(Application.StartupPath, "Images", etkinlik.Kategori + ".png");
+            pbResim.Image = Image.FromFile(resimYolu);*/
+
+            // Kartın içeriğini oluştur
+            Label lblAd = new Label();
+            lblAd.Text = etkinlik.Ad;
+            lblAd.Font = new Font("Arial", 12, FontStyle.Bold);
+            lblAd.Location = new Point(10, 40);
+            lblAd.AutoSize = true;
+            Label lblKategori = new Label();
+            lblKategori.Text = etkinlik.Kategori.ToString();
+            lblKategori.Location = new Point(10, 80);
+            lblKategori.AutoSize = true;
+            Label lblTarih = new Label();
+            lblTarih.Text = etkinlik.Tarih.ToString("dd.MM.yyyy");
+            lblTarih.Location = new Point(10, 120);
+            lblTarih.AutoSize = true;
+            Label lblMekan = new Label();
+            lblMekan.Text = etkinlik.Mekan;
+            lblMekan.Location = new Point(10, 160);
+            lblMekan.AutoSize = true;
+            Label lblFiyat = new Label();
+            lblFiyat.Text = etkinlik.Fiyat.ToString("C");
+            lblFiyat.Location = new Point(10, 200);
+            lblFiyat.AutoSize = true;
+
+
+            // Kartın listeme ekle butonunu oluştur
+            Button btnListemeEkle = new Button();
+            btnListemeEkle.Text = "Listeme Ekle";
+            btnListemeEkle.Location = new Point(10, 240);
+            btnListemeEkle.AutoSize = true;
+            btnListemeEkle.Click += btnListemeEkleTiklandi_Click;
+
+            kart.Controls.Add(lblAd);
+            kart.Controls.Add(lblTarih);
+            kart.Controls.Add(lblFiyat);
+            kart.Controls.Add(lblMekan);
+            //kart.Controls.Add(pbResim);
+            kart.Controls.Add(btnListemeEkle);
+            kart.Controls.Add(lblKategori);
+            return kart;
+        }
+
+        private void dgvEtkinlikler_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnProfilim_Click(object sender, EventArgs e)
+        {
+            if (Oturum.GirişYapanKullanıcı == null)
+            {
+                MessageBox.Show("Lütfen önce giriş yapın.");
+                return;
+            }
+            ProfilimForm profilimForm = new ProfilimForm();
+            profilimForm.ShowDialog();
+        }
     }
 }
 

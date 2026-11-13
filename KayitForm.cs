@@ -35,6 +35,7 @@ namespace etkinlikApp
                 Sifre = sifre
             };
             KullaniciDeposu.Kullanicilar.Add(kullanici);
+            KullaniciDeposu.Kaydet(); // Kullanıcıyı kaydet
             lblHata.Text = "Kayıt başarılı! Giriş yapabilirsiniz.";
             KayitOlanKullaniciAdi = ad; // Kayıt olan kullanıcı adını sakla
             this.Close(); // Kayıt formunu kapat

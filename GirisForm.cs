@@ -68,5 +68,15 @@ namespace etkinlikApp
         {
 
         }
+
+        private void txtSifre_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblKullaniciAdi_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

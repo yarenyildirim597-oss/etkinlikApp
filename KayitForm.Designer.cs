@@ -43,24 +43,24 @@
             // 
             // txtKullaniciAdi
             // 
-            txtKullaniciAdi.Location = new Point(961, 243);
+            txtKullaniciAdi.Location = new Point(961, 328);
             txtKullaniciAdi.Name = "txtKullaniciAdi";
-            txtKullaniciAdi.Size = new Size(301, 39);
+            txtKullaniciAdi.Size = new Size(588, 39);
             txtKullaniciAdi.TabIndex = 0;
             // 
             // txtSifre
             // 
-            txtSifre.Location = new Point(961, 385);
+            txtSifre.Location = new Point(961, 599);
             txtSifre.Name = "txtSifre";
-            txtSifre.Size = new Size(301, 39);
+            txtSifre.Size = new Size(590, 39);
             txtSifre.TabIndex = 1;
             txtSifre.TextChanged += txtSifre_TextChanged;
             // 
             // txtSifreTekrar
             // 
-            txtSifreTekrar.Location = new Point(961, 315);
+            txtSifreTekrar.Location = new Point(961, 467);
             txtSifreTekrar.Name = "txtSifreTekrar";
-            txtSifreTekrar.Size = new Size(301, 39);
+            txtSifreTekrar.Size = new Size(588, 39);
             txtSifreTekrar.TabIndex = 2;
             txtSifreTekrar.TextChanged += txtSifreTekrar_TextChanged;
             // 
@@ -69,7 +69,7 @@
             lblKullaniciAdı.AutoSize = true;
             lblKullaniciAdı.Font = new Font("Vladimir Script", 19.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblKullaniciAdı.ForeColor = Color.Indigo;
-            lblKullaniciAdı.Location = new Point(656, 224);
+            lblKullaniciAdı.Location = new Point(961, 251);
             lblKullaniciAdı.Name = "lblKullaniciAdı";
             lblKullaniciAdı.Size = new Size(299, 65);
             lblKullaniciAdı.TabIndex = 3;
@@ -80,7 +80,7 @@
             lblSifre.AutoSize = true;
             lblSifre.Font = new Font("Vladimir Script", 19.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSifre.ForeColor = Color.Indigo;
-            lblSifre.Location = new Point(821, 306);
+            lblSifre.Location = new Point(961, 387);
             lblSifre.Name = "lblSifre";
             lblSifre.Size = new Size(128, 65);
             lblSifre.TabIndex = 4;
@@ -91,7 +91,7 @@
             lblSifreTekrar.AutoSize = true;
             lblSifreTekrar.Font = new Font("Vladimir Script", 19.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSifreTekrar.ForeColor = Color.Indigo;
-            lblSifreTekrar.Location = new Point(671, 371);
+            lblSifreTekrar.Location = new Point(961, 522);
             lblSifreTekrar.Name = "lblSifreTekrar";
             lblSifreTekrar.Size = new Size(284, 65);
             lblSifreTekrar.TabIndex = 5;
@@ -101,7 +101,7 @@
             // 
             btnKayıt.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
             btnKayıt.ForeColor = Color.Indigo;
-            btnKayıt.Location = new Point(1112, 491);
+            btnKayıt.Location = new Point(1170, 704);
             btnKayıt.Name = "btnKayıt";
             btnKayıt.Size = new Size(165, 55);
             btnKayıt.TabIndex = 6;
@@ -113,16 +113,17 @@
             // 
             lblHata.AutoSize = true;
             lblHata.ForeColor = Color.Firebrick;
-            lblHata.Location = new Point(817, 150);
+            lblHata.Location = new Point(1021, 656);
             lblHata.Name = "lblHata";
-            lblHata.Size = new Size(0, 32);
+            lblHata.Size = new Size(112, 32);
             lblHata.TabIndex = 7;
+            lblHata.Text = "";
             // 
             // pbLogo
             // 
             pbLogo.BackColor = Color.LavenderBlush;
             pbLogo.Image = (Image)resources.GetObject("pbLogo.Image");
-            pbLogo.Location = new Point(-327, -397);
+            pbLogo.Location = new Point(788, -333);
             pbLogo.Name = "pbLogo";
             pbLogo.Size = new Size(639, 540);
             pbLogo.TabIndex = 9;

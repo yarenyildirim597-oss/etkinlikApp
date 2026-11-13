@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+using etkinlikApp.Data;
+using etkinlikApp.Models;
+
+namespace etkinlikApp
+{
+    public partial class ProfilimForm : Form
+    {
+        public ProfilimForm()
+        {
+            InitializeComponent();
+            this.Load += ProfilimForm_Load;
+        }
+        public void ProfilimForm_Load(object sender, EventArgs e)
+        {
+            var kullanici = Oturum.GirişYapanKullanıcı;
+            lblKullaniciAdi.Text = kullanici.KullaniciAdi;
+            lblRol.Text = kullanici.AdminMi ? "Admin" : "Normal Kullanıcı";
+            //lblListeSayisi.Text = ListeDeposu.KullaniciEtkinlikListesi.Count.ToString();
+            //lblDegerlendirmeSayisi.Text = DegerlendirmeDeposu.KullaniciDegerlendirmeleri.Count.ToString();
+
+        }
+
+        private void btnKapat_Click(object sender, EventArgs e)
+        {
+            Close();
+            
+        }
+    }
+}

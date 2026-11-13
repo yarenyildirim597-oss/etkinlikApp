@@ -17,5 +17,7 @@ namespace etkinlikApp.Models
         public decimal Fiyat { get; set; }
         public DateTime Tarih { get; set; }
         public string Mekan { get; set; }
+        public string Aciklama { get; set; }
+
     }
 }

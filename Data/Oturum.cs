@@ -9,6 +9,6 @@ namespace etkinlikApp.Data
         public static Models.Kullanici?  GirişYapanKullanıcı { get; set; }//Misafir kullanıcılar için null değer alabilir. Bu nedenle nullable olarak tanımlandı.
 
         public static bool GirişYapmışMı => GirişYapanKullanıcı != null;
-        public static bool AdminMi => GirişYapanKullanıcı?.AdminMi == "true";
+        public static bool AdminMi => GirişYapanKullanıcı != null && GirişYapanKullanıcı.AdminMi;
     }
 }

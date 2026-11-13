@@ -9,7 +9,7 @@ namespace etkinlikApp.Models
     {
         public int Id { get; set; }
         public string KullaniciAdi { get; set; }
-        public string AdminMi { get; set; }
+        public bool AdminMi { get; set; }
         public string Sifre { get; set; }
         
     }

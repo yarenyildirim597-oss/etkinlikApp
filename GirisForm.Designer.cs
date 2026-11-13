@@ -46,17 +46,18 @@
             lblKullaniciAdi.BackColor = Color.Transparent;
             lblKullaniciAdi.Font = new Font("Vladimir Script", 19.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblKullaniciAdi.ForeColor = Color.Indigo;
-            lblKullaniciAdi.Location = new Point(656, 224);
+            lblKullaniciAdi.Location = new Point(961, 251);
             lblKullaniciAdi.Name = "lblKullaniciAdi";
             lblKullaniciAdi.Size = new Size(299, 82);
             lblKullaniciAdi.TabIndex = 0;
             lblKullaniciAdi.Text = "Kullanıcı Adı";
+            lblKullaniciAdi.Click += lblKullaniciAdi_Click;
             // 
             // lblSifre
             // 
             lblSifre.Font = new Font("Vladimir Script", 19.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSifre.ForeColor = Color.Indigo;
-            lblSifre.Location = new Point(821, 306);
+            lblSifre.Location = new Point(961, 387);
             lblSifre.Name = "lblSifre";
             lblSifre.Size = new Size(134, 87);
             lblSifre.TabIndex = 1;
@@ -65,24 +66,25 @@
             // txtKullaniciAdi
             // 
             txtKullaniciAdi.ForeColor = Color.Indigo;
-            txtKullaniciAdi.Location = new Point(961, 243);
+            txtKullaniciAdi.Location = new Point(961, 328);
             txtKullaniciAdi.Name = "txtKullaniciAdi";
-            txtKullaniciAdi.Size = new Size(301, 39);
+            txtKullaniciAdi.Size = new Size(588, 39);
             txtKullaniciAdi.TabIndex = 2;
             // 
             // txtSifre
             // 
             txtSifre.ForeColor = Color.Indigo;
-            txtSifre.Location = new Point(961, 332);
+            txtSifre.Location = new Point(961, 467);
             txtSifre.Name = "txtSifre";
-            txtSifre.Size = new Size(301, 39);
+            txtSifre.Size = new Size(588, 39);
             txtSifre.TabIndex = 3;
+            txtSifre.TextChanged += txtSifre_TextChanged;
             // 
             // btnGiris
             // 
             btnGiris.Font = new Font("Segoe UI", 12F);
             btnGiris.ForeColor = Color.Indigo;
-            btnGiris.Location = new Point(1096, 493);
+            btnGiris.Location = new Point(1164, 648);
             btnGiris.Name = "btnGiris";
             btnGiris.Size = new Size(166, 55);
             btnGiris.TabIndex = 4;
@@ -94,7 +96,7 @@
             // 
             btnMisafir.Font = new Font("Segoe UI", 12F);
             btnMisafir.ForeColor = Color.Indigo;
-            btnMisafir.Location = new Point(1096, 564);
+            btnMisafir.Location = new Point(1164, 724);
             btnMisafir.Name = "btnMisafir";
             btnMisafir.Size = new Size(166, 55);
             btnMisafir.TabIndex = 5;
@@ -106,17 +108,18 @@
             // 
             lblHata.AutoSize = true;
             lblHata.ForeColor = Color.Firebrick;
-            lblHata.Location = new Point(1017, 99);
+            lblHata.Location = new Point(1088, 522);
             lblHata.Name = "lblHata";
-            lblHata.Size = new Size(0, 32);
+            lblHata.Size = new Size(127, 32);
             lblHata.TabIndex = 6;
+            lblHata.Text = "";
             lblHata.Click += lblHata_Click;
             // 
             // btnKayıt
             // 
             btnKayıt.Font = new Font("Segoe UI", 12F);
             btnKayıt.ForeColor = Color.Indigo;
-            btnKayıt.Location = new Point(1096, 423);
+            btnKayıt.Location = new Point(1164, 572);
             btnKayıt.Name = "btnKayıt";
             btnKayıt.Size = new Size(166, 55);
             btnKayıt.TabIndex = 7;
@@ -128,7 +131,7 @@
             // 
             pictureBox1.ErrorImage = (Image)resources.GetObject("pictureBox1.ErrorImage");
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(-327, -397);
+            pictureBox1.Location = new Point(788, -333);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(591, 575);
             pictureBox1.TabIndex = 8;
@@ -139,7 +142,7 @@
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LavenderBlush;
-            ClientSize = new Size(2282, 938);
+            ClientSize = new Size(2656, 938);
             Controls.Add(pictureBox1);
             Controls.Add(btnKayıt);
             Controls.Add(lblHata);
