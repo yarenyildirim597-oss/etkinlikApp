@@ -1,17 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- 
-    Microsoft ResX Schema 
-    
+  <!--
+    Microsoft ResX Schema
+
     Version 2.0
-    
-    The primary goals of this format is to allow a simple XML format 
-    that is mostly human readable. The generation and parsing of the 
-    various data types are done through the TypeConverter classes 
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
     associated with the data types.
-    
+
     Example:
-    
+
     ... ado.net/XML headers & schema ...
     <resheader name="resmimetype">text/microsoft-resx</resheader>
     <resheader name="version">2.0</resheader>
@@ -26,36 +26,36 @@
         <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
         <comment>This is a comment</comment>
     </data>
-                
-    There are any number of "resheader" rows that contain simple 
+
+    There are any number of "resheader" rows that contain simple
     name/value pairs.
-    
-    Each data row contains a name, and value. The row also contains a 
-    type or mimetype. Type corresponds to a .NET class that support 
-    text/value conversion through the TypeConverter architecture. 
-    Classes that don't support this are serialized and stored with the 
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
     mimetype set.
-    
-    The mimetype is used for serialized objects, and tells the 
-    ResXResourceReader how to depersist the object. This is currently not 
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
     extensible. For a given mimetype the value must be set accordingly:
-    
-    Note - application/x-microsoft.net.object.binary.base64 is the format 
-    that the ResXResourceWriter will generate, however the reader can 
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
     read any of the formats listed below.
-    
+
     mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with 
+    value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-    
+
     mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with 
+    value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
             : and then encoded with base64 encoding.
 
     mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array 
+    value   : The object must be serialized into a byte array
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
@@ -117,4 +117,34 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
 </root>
