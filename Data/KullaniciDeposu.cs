@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;//dosyadan veri okuma ve yazma işlemleri için gerekli kütüphane 
 using etkinlikApp.Models;
 
+
 namespace etkinlikApp.Data
 {
     public static class KullaniciDeposu
