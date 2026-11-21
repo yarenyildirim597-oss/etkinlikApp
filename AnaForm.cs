@@ -147,6 +147,50 @@ namespace etkinlikApp
                 flpEtkinlikler.Controls.Add(kart);
             }
 
+        private void btnListemeEkleTiklandi_Click(object sender, EventArgs e)
+        {
+            if (Oturum.GirişYapanKullanıcı == null)
+            {
+                MessageBox.Show("Lütfen önce giriş yapın.");
+                return;
+            }
+
+            if (dgvEtkinlikler.CurrentRow == null)
+            {
+                MessageBox.Show("Lütfen bir etkinlik seçin.");
+                return;
+            }
+
+            Etkinlik secilenEtkinlik = (Etkinlik)dgvEtkinlikler.CurrentRow.DataBoundItem;
+
+            bool eklendiMi = ListeDeposu.ListeKaydiVarMi(Oturum.GirişYapanKullanıcı.Id, secilenEtkinlik.Id);
+
+            if (eklendiMi)
+            {
+                MessageBox.Show("Bu etkinlik zaten listenizde mevcut.");
+            }
+            else
+            {
+                ListeDeposu.ListeKaydiEkle(new ListeKaydi
+                {
+                    KullaniciId = Oturum.GirişYapanKullanıcı.Id,
+                    EtkinlikId = secilenEtkinlik.Id
+                });
+                MessageBox.Show("Etkinlik listenize eklendi.");
+            }
+
+        }
+
+        private void KartlarıGöster(List<Etkinlik> liste)
+        {
+            flpEtkinlikler.Controls.Clear();
+
+            foreach (Etkinlik etkinlik in liste)
+            {
+                Panel kart = KartOluştur(etkinlik);
+                flpEtkinlikler.Controls.Add(kart);
+            }
+
         }
 
         private Panel KartOluştur(Etkinlik etkinlik)

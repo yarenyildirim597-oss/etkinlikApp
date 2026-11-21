@@ -286,6 +286,35 @@
             btnListem.Text = "Listem";
             btnListem.UseVisualStyleBackColor = true;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(215, 12);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(60, 59);
+            pictureBox1.TabIndex = 16;
+            pictureBox1.TabStop = false;
+            // 
+            // label1
+            // 
+            label1.Font = new Font("Viner Hand ITC", 15F, FontStyle.Bold);
+            label1.ForeColor = Color.Indigo;
+            label1.Location = new Point(255, 12);
+            label1.Name = "label1";
+            label1.Size = new Size(277, 59);
+            label1.TabIndex = 17;
+            label1.Text = "Etkinlikler";
+            // 
+            // flpEtkinlikler
+            // 
+            flpEtkinlikler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            flpEtkinlikler.AutoScroll = true;
+            flpEtkinlikler.BackColor = Color.LavenderBlush;
+            flpEtkinlikler.Location = new Point(83, 251);
+            flpEtkinlikler.Name = "flpEtkinlikler";
+            flpEtkinlikler.Size = new Size(1541, 865);
+            flpEtkinlikler.TabIndex = 18;
+            // 
             // AnaForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
