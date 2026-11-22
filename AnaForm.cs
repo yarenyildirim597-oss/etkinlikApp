@@ -29,9 +29,8 @@ namespace etkinlikApp
 
         private void AnaForm_Load(object sender, EventArgs e)
         {
-
+            ArayuzuGuncelle();
             this.Text = "Etkinlik Uygulaması - Hoşgeldiniz " + (Oturum.GirişYapanKullanıcı != null ? Oturum.GirişYapanKullanıcı.KullaniciAdi : "Misafir");
-
 
             // Kategori listesi
             cmbKategori.Items.Add("Tümü");
@@ -188,6 +187,12 @@ namespace etkinlikApp
             lblFiyat.Location = new Point(10, 200);
             lblFiyat.AutoSize = true;
 
+            Label lblAciklama = new Label();
+            lblAciklama.Text = etkinlik.Aciklama;
+            lblAciklama.Location = new Point(10, 160);
+            lblAciklama.MaximumSize = new Size(360, 60);
+            lblAciklama.AutoSize = true;
+
 
             // Kartın listeme ekle butonunu oluştur
             Button btnListemeEkle = new Button();
@@ -201,6 +206,7 @@ namespace etkinlikApp
             kart.Controls.Add(lblFiyat);
             kart.Controls.Add(lblMekan);
             //kart.Controls.Add(pbResim);
+            kart.Controls.Add(lblAciklama);
             kart.Controls.Add(btnListemeEkle);
             kart.Controls.Add(lblKategori);
             return kart;
@@ -225,6 +231,19 @@ namespace etkinlikApp
             }
             ProfilimForm profilimForm = new ProfilimForm();
             profilimForm.ShowDialog();
+        }
+
+        public void btnYönetici_Click(object sender, EventArgs e)
+        {
+            using (var f = new YöneticiForm())
+            {
+                f.ShowDialog();
+            }
+            KartlarıGöster(EtkinlikDeposu.Hepsi());
+        }
+        private void ArayuzuGuncelle()
+        {
+            btnYönetici.Visible = Oturum.AdminMi;
         }
     }
 }
