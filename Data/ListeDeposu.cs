@@ -7,7 +7,10 @@ namespace etkinlikApp.Data
 {
     public static class ListeDeposu
     {
-        public static string DosyaYolu { get; set; } = "listeKayitlari.json";
+        public static string DosyaYolu { get; set; } =
+    Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        "etkinlikApp", "listeKayitlari.json");
         public static List<Models.ListeKaydi> ListeKayitlari { get; set; } = new List<Models.ListeKaydi>();
 
         public static void ListeKayitlariniYukle()

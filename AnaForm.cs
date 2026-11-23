@@ -14,7 +14,8 @@ using System.IO;
 namespace etkinlikApp
 {
     public partial class AnaForm : Form
-    {
+    {   
+        private Etkinlik seciliEtkinlik;
         public AnaForm()
         {
             InitializeComponent();
@@ -110,13 +111,14 @@ namespace etkinlikApp
                 return;
             }
 
-            if (dgvEtkinlikler.CurrentRow == null)
+            if (seciliEtkinlik == null)
             {
                 MessageBox.Show("Lütfen bir etkinlik seçin.");
                 return;
             }
 
-            Etkinlik secilenEtkinlik = (Etkinlik)dgvEtkinlikler.CurrentRow.DataBoundItem;
+            Etkinlik secilenEtkinlik = seciliEtkinlik;
+
 
             bool eklendiMi = ListeDeposu.ListeKaydiVarMi(Oturum.GirişYapanKullanıcı.Id, secilenEtkinlik.Id);
 
@@ -143,6 +145,20 @@ namespace etkinlikApp
             foreach (Etkinlik etkinlik in liste)
             {
                 Panel kart = KartOluştur(etkinlik);
+                kart.Tag = etkinlik;
+
+                EventHandler sec = (s, e) =>
+                {
+                    seciliEtkinlik = etkinlik;
+                    foreach (Control c in flpEtkinlikler.Controls)
+                        c.BackColor = SystemColors.Control;
+                    kart.BackColor = Color.LightSkyBlue;
+                };
+
+                kart.Click += sec;
+                foreach (Control alt in kart.Controls)
+                    alt.Click += sec;
+
                 flpEtkinlikler.Controls.Add(kart);
             }
 
@@ -244,6 +260,12 @@ namespace etkinlikApp
         private void ArayuzuGuncelle()
         {
             btnYönetici.Visible = Oturum.AdminMi;
+        }
+
+        private void btnListem_Click(object sender, EventArgs e)
+        {
+            ListemForm listemForm = new ListemForm();
+            listemForm.ShowDialog();
         }
     }
 }
