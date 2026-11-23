@@ -64,54 +64,60 @@
             // lblKategori
             // 
             lblKategori.AutoSize = true;
-            lblKategori.Location = new Point(83, 105);
+            lblKategori.Location = new Point(51, 66);
+            lblKategori.Margin = new Padding(2, 0, 2, 0);
             lblKategori.Name = "lblKategori";
-            lblKategori.Size = new Size(103, 32);
+            lblKategori.Size = new Size(66, 20);
             lblKategori.TabIndex = 0;
             lblKategori.Text = "Kategori";
             // 
             // lblIlce
             // 
             lblIlce.AutoSize = true;
-            lblIlce.Location = new Point(106, 156);
+            lblIlce.Location = new Point(65, 98);
+            lblIlce.Margin = new Padding(2, 0, 2, 0);
             lblIlce.Name = "lblIlce";
-            lblIlce.Size = new Size(50, 32);
+            lblIlce.Size = new Size(32, 20);
             lblIlce.TabIndex = 1;
             lblIlce.Text = "İlçe";
             // 
             // lblMinFiyat
             // 
             lblMinFiyat.AutoSize = true;
-            lblMinFiyat.Location = new Point(484, 105);
+            lblMinFiyat.Location = new Point(298, 66);
+            lblMinFiyat.Margin = new Padding(2, 0, 2, 0);
             lblMinFiyat.Name = "lblMinFiyat";
-            lblMinFiyat.Size = new Size(113, 32);
+            lblMinFiyat.Size = new Size(69, 20);
             lblMinFiyat.TabIndex = 2;
             lblMinFiyat.Text = "Min Fiyat";
             // 
             // lblMaxFiyat
             // 
             lblMaxFiyat.AutoSize = true;
-            lblMaxFiyat.Location = new Point(481, 157);
+            lblMaxFiyat.Location = new Point(296, 98);
+            lblMaxFiyat.Margin = new Padding(2, 0, 2, 0);
             lblMaxFiyat.Name = "lblMaxFiyat";
-            lblMaxFiyat.Size = new Size(116, 32);
+            lblMaxFiyat.Size = new Size(72, 20);
             lblMaxFiyat.TabIndex = 3;
             lblMaxFiyat.Text = "Max Fiyat";
             // 
             // lblBaşlangıç
             // 
             lblBaşlangıç.AutoSize = true;
-            lblBaşlangıç.Location = new Point(889, 105);
+            lblBaşlangıç.Location = new Point(547, 66);
+            lblBaşlangıç.Margin = new Padding(2, 0, 2, 0);
             lblBaşlangıç.Name = "lblBaşlangıç";
-            lblBaşlangıç.Size = new Size(113, 32);
+            lblBaşlangıç.Size = new Size(72, 20);
             lblBaşlangıç.TabIndex = 4;
             lblBaşlangıç.Text = "Başlangıç";
             // 
             // lblBitiş
             // 
             lblBitiş.AutoSize = true;
-            lblBitiş.Location = new Point(908, 159);
+            lblBitiş.Location = new Point(559, 99);
+            lblBitiş.Margin = new Padding(2, 0, 2, 0);
             lblBitiş.Name = "lblBitiş";
-            lblBitiş.Size = new Size(58, 32);
+            lblBitiş.Size = new Size(37, 20);
             lblBitiş.TabIndex = 5;
             lblBitiş.Text = "Bitiş";
             // 
@@ -119,64 +125,72 @@
             // 
             cmbKategori.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbKategori.FormattingEnabled = true;
-            cmbKategori.Location = new Point(192, 97);
+            cmbKategori.Location = new Point(118, 61);
+            cmbKategori.Margin = new Padding(2, 2, 2, 2);
             cmbKategori.Name = "cmbKategori";
-            cmbKategori.Size = new Size(242, 40);
+            cmbKategori.Size = new Size(150, 28);
             cmbKategori.TabIndex = 6;
             // 
             // cmbIlce
             // 
             cmbIlce.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbIlce.FormattingEnabled = true;
-            cmbIlce.Location = new Point(192, 149);
+            cmbIlce.Location = new Point(118, 93);
+            cmbIlce.Margin = new Padding(2, 2, 2, 2);
             cmbIlce.Name = "cmbIlce";
-            cmbIlce.Size = new Size(242, 40);
+            cmbIlce.Size = new Size(150, 28);
             cmbIlce.TabIndex = 7;
             // 
             // nudMaxFiyat
             // 
-            nudMaxFiyat.Location = new Point(613, 149);
+            nudMaxFiyat.Location = new Point(377, 93);
+            nudMaxFiyat.Margin = new Padding(2, 2, 2, 2);
             nudMaxFiyat.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudMaxFiyat.Name = "nudMaxFiyat";
-            nudMaxFiyat.Size = new Size(240, 39);
+            nudMaxFiyat.Size = new Size(148, 27);
             nudMaxFiyat.TabIndex = 8;
             // 
             // nudMinFiyat
             // 
-            nudMinFiyat.Location = new Point(613, 97);
+            nudMinFiyat.Location = new Point(377, 61);
+            nudMinFiyat.Margin = new Padding(2, 2, 2, 2);
             nudMinFiyat.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudMinFiyat.Name = "nudMinFiyat";
-            nudMinFiyat.Size = new Size(240, 39);
+            nudMinFiyat.Size = new Size(148, 27);
             nudMinFiyat.TabIndex = 9;
             // 
             // dtpBaslangic
             // 
-            dtpBaslangic.Location = new Point(1008, 97);
+            dtpBaslangic.Location = new Point(620, 61);
+            dtpBaslangic.Margin = new Padding(2, 2, 2, 2);
             dtpBaslangic.Name = "dtpBaslangic";
-            dtpBaslangic.Size = new Size(400, 39);
+            dtpBaslangic.Size = new Size(248, 27);
             dtpBaslangic.TabIndex = 10;
             // 
             // dtpBitis
             // 
-            dtpBitis.Location = new Point(1008, 149);
+            dtpBitis.Location = new Point(620, 93);
+            dtpBitis.Margin = new Padding(2, 2, 2, 2);
             dtpBitis.Name = "dtpBitis";
-            dtpBitis.Size = new Size(400, 39);
+            dtpBitis.Size = new Size(248, 27);
             dtpBitis.TabIndex = 11;
             // 
             // btnFiltrele
             // 
-            btnFiltrele.Location = new Point(1461, 90);
+            btnFiltrele.Location = new Point(899, 56);
+            btnFiltrele.Margin = new Padding(2, 2, 2, 2);
             btnFiltrele.Name = "btnFiltrele";
-            btnFiltrele.Size = new Size(163, 46);
+            btnFiltrele.Size = new Size(100, 29);
             btnFiltrele.TabIndex = 12;
             btnFiltrele.Text = "Filtrele";
             btnFiltrele.UseVisualStyleBackColor = true;
             // 
             // btnTemizle
             // 
-            btnTemizle.Location = new Point(1461, 149);
+            btnTemizle.Location = new Point(899, 93);
+            btnTemizle.Margin = new Padding(2, 2, 2, 2);
             btnTemizle.Name = "btnTemizle";
-            btnTemizle.Size = new Size(163, 46);
+            btnTemizle.Size = new Size(100, 29);
             btnTemizle.TabIndex = 13;
             btnTemizle.Text = "Temizle";
             btnTemizle.UseVisualStyleBackColor = true;
@@ -198,31 +212,34 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvEtkinlikler.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvEtkinlikler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEtkinlikler.Location = new Point(1791, 90);
+            dgvEtkinlikler.Location = new Point(1102, 56);
+            dgvEtkinlikler.Margin = new Padding(2, 2, 2, 2);
             dgvEtkinlikler.Name = "dgvEtkinlikler";
             dgvEtkinlikler.ReadOnly = true;
             dgvEtkinlikler.RowHeadersWidth = 82;
             dgvEtkinlikler.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvEtkinlikler.Size = new Size(304, 488);
+            dgvEtkinlikler.Size = new Size(187, 305);
             dgvEtkinlikler.TabIndex = 14;
             dgvEtkinlikler.CellContentClick += dgvEtkinlikler_CellContentClick;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(215, 12);
+            pictureBox1.Location = new Point(132, 8);
+            pictureBox1.Margin = new Padding(2, 2, 2, 2);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(60, 59);
+            pictureBox1.Size = new Size(37, 37);
             pictureBox1.TabIndex = 16;
             pictureBox1.TabStop = false;
             // 
             // label1
             // 
-            label1.Font = new Font("Viner Hand ITC", 15F, FontStyle.Bold);
+            label1.Font = new Font("Microsoft Sans Serif", 15F, FontStyle.Bold);
             label1.ForeColor = Color.Indigo;
-            label1.Location = new Point(255, 12);
+            label1.Location = new Point(157, 8);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(277, 59);
+            label1.Size = new Size(170, 37);
             label1.TabIndex = 17;
             label1.Text = "Etkinlikler";
             // 
@@ -231,9 +248,10 @@
             flpEtkinlikler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             flpEtkinlikler.AutoScroll = true;
             flpEtkinlikler.BackColor = Color.LavenderBlush;
-            flpEtkinlikler.Location = new Point(83, 251);
+            flpEtkinlikler.Location = new Point(51, 157);
+            flpEtkinlikler.Margin = new Padding(2, 2, 2, 2);
             flpEtkinlikler.Name = "flpEtkinlikler";
-            flpEtkinlikler.Size = new Size(1541, 865);
+            flpEtkinlikler.Size = new Size(948, 541);
             flpEtkinlikler.TabIndex = 18;
             // 
             // pnlAlt
@@ -243,17 +261,19 @@
             pnlAlt.Controls.Add(btnProfilim);
             pnlAlt.Controls.Add(btnEtkinlikler);
             pnlAlt.Controls.Add(btnListem);
-            pnlAlt.Location = new Point(-18, 895);
+            pnlAlt.Location = new Point(-11, 559);
+            pnlAlt.Margin = new Padding(2, 2, 2, 2);
             pnlAlt.Name = "pnlAlt";
-            pnlAlt.Size = new Size(2297, 128);
+            pnlAlt.Size = new Size(1414, 80);
             pnlAlt.TabIndex = 19;
             pnlAlt.Paint += panel1_Paint;
             // 
             // btnYönetici
             // 
-            btnYönetici.Location = new Point(1610, 28);
+            btnYönetici.Location = new Point(991, 18);
+            btnYönetici.Margin = new Padding(2, 2, 2, 2);
             btnYönetici.Name = "btnYönetici";
-            btnYönetici.Size = new Size(276, 46);
+            btnYönetici.Size = new Size(170, 29);
             btnYönetici.TabIndex = 3;
             btnYönetici.Text = "Yönetici (sadece admin)";
             btnYönetici.UseVisualStyleBackColor = true;
@@ -261,9 +281,10 @@
             // 
             // btnProfilim
             // 
-            btnProfilim.Location = new Point(1218, 28);
+            btnProfilim.Location = new Point(750, 18);
+            btnProfilim.Margin = new Padding(2, 2, 2, 2);
             btnProfilim.Name = "btnProfilim";
-            btnProfilim.Size = new Size(150, 46);
+            btnProfilim.Size = new Size(92, 29);
             btnProfilim.TabIndex = 2;
             btnProfilim.Text = "Profilim";
             btnProfilim.UseVisualStyleBackColor = true;
@@ -271,28 +292,31 @@
             // 
             // btnEtkinlikler
             // 
-            btnEtkinlikler.Location = new Point(384, 28);
+            btnEtkinlikler.Location = new Point(236, 18);
+            btnEtkinlikler.Margin = new Padding(2, 2, 2, 2);
             btnEtkinlikler.Name = "btnEtkinlikler";
-            btnEtkinlikler.Size = new Size(150, 46);
+            btnEtkinlikler.Size = new Size(92, 29);
             btnEtkinlikler.TabIndex = 0;
             btnEtkinlikler.Text = "Etkinlikler";
             btnEtkinlikler.UseVisualStyleBackColor = true;
             // 
             // btnListem
             // 
-            btnListem.Location = new Point(821, 28);
+            btnListem.Location = new Point(505, 18);
+            btnListem.Margin = new Padding(2, 2, 2, 2);
             btnListem.Name = "btnListem";
-            btnListem.Size = new Size(150, 46);
+            btnListem.Size = new Size(92, 29);
             btnListem.TabIndex = 1;
             btnListem.Text = "Listem";
             btnListem.UseVisualStyleBackColor = true;
+            btnListem.Click += btnListem_Click;
             // 
             // AnaForm
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LavenderBlush;
-            ClientSize = new Size(2252, 1005);
+            ClientSize = new Size(1184, 628);
             Controls.Add(pnlAlt);
             Controls.Add(flpEtkinlikler);
             Controls.Add(label1);
@@ -312,6 +336,7 @@
             Controls.Add(lblMinFiyat);
             Controls.Add(lblIlce);
             Controls.Add(lblKategori);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "AnaForm";
             Text = "AnaForm";
             ((System.ComponentModel.ISupportInitialize)nudMaxFiyat).EndInit();
