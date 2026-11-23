@@ -239,7 +239,7 @@ namespace etkinlikApp
             {
                 f.ShowDialog();
             }
-            KartlarıGöster(EtkinlikDeposu.Hepsi());
+            KartlarıGöster(EtkinlikDeposu.Hepsi());// Yönetici formunda yapılan değişikliklerden sonra kartları güncellemek için
         }
         private void ArayuzuGuncelle()
         {
