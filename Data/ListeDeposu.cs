@@ -35,6 +35,18 @@ namespace etkinlikApp.Data
             ListeKayitlariniKaydet();
         }
 
+        public static void ListeKaydiSil(int kullaniciId, int etkinlikId)
+        {
+            var kayit = ListeKayitlari
+                .FirstOrDefault(k => k.KullaniciId == kullaniciId && k.EtkinlikId == etkinlikId);
+
+            if (kayit != null)
+            {
+                ListeKayitlari.Remove(kayit);
+                ListeKayitlariniKaydet();
+            }
+        }
+
         public static List<Models.ListeKaydi> KullaniciyaAitListeKayitlariniGetir(int kullaniciId)
         {
             return ListeKayitlari.FindAll(k => k.KullaniciId == kullaniciId);
@@ -50,16 +62,7 @@ namespace etkinlikApp.Data
             return ListeKayitlari.Exists(k => k.KullaniciId == kullaniciId && k.EtkinlikId == etkinlikId);
         }
 
-        public static void ListeKaydiSil(int kullaniciId, int etkinlikId)
-        {
-            var kayit = ListeKayitlari.Find(k => k.KullaniciId == kullaniciId && k.EtkinlikId == etkinlikId);
-            if (kayit != null)
-            {
-                ListeKayitlari.Remove(kayit);
-                ListeKayitlariniKaydet();
-            }
-        }
-
+      
 
     }
 }

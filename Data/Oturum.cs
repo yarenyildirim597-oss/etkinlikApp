@@ -13,5 +13,6 @@ namespace etkinlikApp.Data
         {
             get { return GirisYapanKullanıcı != null && GirisYapanKullanıcı.KullaniciAdi == "admin"; }
         }
+
     }
 }
