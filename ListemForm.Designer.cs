@@ -34,20 +34,24 @@
             // 
             // dgvListem
             // 
+            dgvListem.BackgroundColor = Color.Lavender;
             dgvListem.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvListem.Location = new Point(12, 12);
+            dgvListem.Location = new Point(52, 84);
+            dgvListem.Margin = new Padding(5);
             dgvListem.Name = "dgvListem";
             dgvListem.RowHeadersWidth = 51;
-            dgvListem.Size = new Size(633, 426);
+            dgvListem.Size = new Size(1210, 710);
             dgvListem.TabIndex = 0;
             dgvListem.CellContentClick += dataGridView1_CellContentClick;
             // 
             // ListemForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            BackColor = Color.LavenderBlush;
+            ClientSize = new Size(1725, 909);
             Controls.Add(dgvListem);
+            Margin = new Padding(5);
             Name = "ListemForm";
             Text = "ListemForm";
             Load += ListemForm_Load;

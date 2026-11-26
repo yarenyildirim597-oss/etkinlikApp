@@ -29,8 +29,19 @@ namespace etkinlikApp
                 lblHata.Text = "Şifreler eşleşmiyor. Lütfen tekrar deneyin.";
                 return;
             }
+
+            bool kullaniciVarMi = KullaniciDeposu.Kullanicilar.Any(k => k.KullaniciAdi.Equals(ad, StringComparison.OrdinalIgnoreCase));
+            if (kullaniciVarMi)
+            {
+                lblHata.Text = "Bu kullanıcı adı zaten kullanılıyor. Lütfen başka bir kullanıcı adı seçin.";
+                return;
+            }
+
+            int yeniId = KullaniciDeposu.Kullanicilar.Any() ? KullaniciDeposu.Kullanicilar.Max(k => k.Id) + 1 : 1;// Yeni kullanıcı için benzersiz bir ID oluştur
+
             var kullanici = new Kullanici
             {
+                Id = yeniId,
                 KullaniciAdi = ad,
                 Sifre = sifre
             };

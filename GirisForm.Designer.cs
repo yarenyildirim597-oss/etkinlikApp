@@ -51,7 +51,7 @@
             lblKullaniciAdi.Size = new Size(299, 82);
             lblKullaniciAdi.TabIndex = 0;
             lblKullaniciAdi.Text = "Kullanıcı Adı";
-            lblKullaniciAdi.Click += lblKullaniciAdi_Click;
+            
             // 
             // lblSifre
             // 
@@ -78,7 +78,7 @@
             txtSifre.Name = "txtSifre";
             txtSifre.Size = new Size(588, 39);
             txtSifre.TabIndex = 3;
-            txtSifre.TextChanged += txtSifre_TextChanged;
+            
             // 
             // btnGiris
             // 
@@ -113,7 +113,7 @@
             lblHata.Size = new Size(127, 32);
             lblHata.TabIndex = 6;
             lblHata.Text = "";
-            lblHata.Click += lblHata_Click;
+            
             // 
             // btnKayıt
             // 
@@ -155,7 +155,7 @@
             Name = "GirisForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Giriş";
-            Load += GirisForm_Load;
+            
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();

@@ -34,6 +34,7 @@
             lblRol = new Label();
             lblDegerlendirmeSayisi = new Label();
             panel1 = new Panel();
+            label2 = new Label();
             lblListeSayisi = new Label();
             panel2 = new Panel();
             dgvDegerlendirmelerim = new DataGridView();
@@ -84,20 +85,30 @@
             // panel1
             // 
             panel1.BackColor = Color.Lavender;
+            panel1.Controls.Add(label2);
             panel1.Controls.Add(lblListeSayisi);
+            panel1.ForeColor = SystemColors.ControlText;
             panel1.Location = new Point(849, 56);
             panel1.Name = "panel1";
             panel1.Size = new Size(303, 144);
             panel1.TabIndex = 6;
             // 
+            // label2
+            // 
+            label2.Location = new Point(3, 32);
+            label2.Name = "label2";
+            label2.Size = new Size(297, 32);
+            label2.TabIndex = 6;
+            label2.Text = "Listemdeki Etkinlik Sayısı";
+            // 
             // lblListeSayisi
             // 
-            lblListeSayisi.AutoSize = true;
-            lblListeSayisi.Location = new Point(55, 56);
+            lblListeSayisi.Font = new Font("Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblListeSayisi.Location = new Point(27, 76);
             lblListeSayisi.Name = "lblListeSayisi";
-            lblListeSayisi.Size = new Size(78, 32);
+            lblListeSayisi.Size = new Size(234, 42);
             lblListeSayisi.TabIndex = 6;
-            lblListeSayisi.Text = "label2";
+            lblListeSayisi.Text = "lblListeSayisi";
             // 
             // panel2
             // 
@@ -144,7 +155,6 @@
             Text = "ProfilimForm";
             ((System.ComponentModel.ISupportInitialize)pbProfilLogosu).EndInit();
             panel1.ResumeLayout(false);
-            panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDegerlendirmelerim).EndInit();
@@ -163,5 +173,6 @@
         private Panel panel2;
         private DataGridView dgvDegerlendirmelerim;
         private Button btnKapat;
+        private Label label2;
     }
 }

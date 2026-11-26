@@ -7,11 +7,11 @@ namespace etkinlikApp.Data
     public static class Oturum
     {
         public static string Rol { get; set; }
-        public static Models.Kullanici? GirişYapanKullanıcı { get; set; }//Misafir kullanıcılar için null değer alabilir. Bu nedenle nullable olarak tanımlandı.
-        public static bool GirişYapmışMı => GirişYapanKullanıcı != null;
+        public static Models.Kullanici? GirisYapanKullanıcı { get; set; }//Misafir kullanıcılar için null değer alabilir. Bu nedenle nullable olarak tanımlandı.
+        public static bool GirisYapmışMı => GirisYapanKullanıcı != null;
         public static bool AdminMi
         {
-            get { return GirişYapanKullanıcı != null && GirişYapanKullanıcı.KullaniciAdi == "admin"; }
+            get { return GirisYapanKullanıcı != null && GirisYapanKullanıcı.KullaniciAdi == "admin"; }
         }
     }
 }

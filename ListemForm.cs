@@ -26,13 +26,13 @@ namespace etkinlikApp
             ListeDeposu.ListeKayitlariniYukle();
 
             var etkinlikIdleri = ListeDeposu.ListeKayitlari
-                .Where(k => k.KullaniciId == Oturum.GirişYapanKullanıcı.Id)
+                .Where(k => k.KullaniciId == Oturum.GirisYapanKullanıcı.Id)
                 .Select(k => k.EtkinlikId)
                 .ToList();
 
             dgvListem.DataSource = EtkinlikDeposu.Etkinlikler
                 .Where(et => etkinlikIdleri.Contains(et.Id))
-                .OrderBy(et => et.Tarih)
+                .OrderBy(et => et.Id)
                 .ToList();
         }
     }

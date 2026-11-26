@@ -31,7 +31,7 @@ namespace etkinlikApp
         private void AnaForm_Load(object sender, EventArgs e)
         {
             ArayuzuGuncelle();
-            this.Text = "Etkinlik Uygulaması - Hoşgeldiniz " + (Oturum.GirişYapanKullanıcı != null ? Oturum.GirişYapanKullanıcı.KullaniciAdi : "Misafir");
+            this.Text = "Etkinlik Uygulaması - Hoşgeldiniz " + (Oturum.GirisYapanKullanıcı != null ? Oturum.GirisYapanKullanıcı.KullaniciAdi : "Misafir");
 
             // Kategori listesi
             cmbKategori.Items.Add("Tümü");
@@ -50,10 +50,9 @@ namespace etkinlikApp
             dtpBaslangic.Value = DateTime.Today;
             dtpBitis.Value = DateTime.Today.AddMonths(3);
 
-            dgvEtkinlikler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
 
             Filtrele();
+            ListeDeposu.ListeKayitlariniYukle();
         }
 
         private void Filtrele()//filtreleme işlemi
@@ -82,7 +81,6 @@ namespace etkinlikApp
             DateTime bit = dtpBitis.Value.Date;
             sonuc = sonuc.Where(x => x.Tarih.Date >= bas && x.Tarih.Date <= bit);//tarih filtreleme
 
-            dgvEtkinlikler.DataSource = sonuc.ToList();//sonuçları datagridview'e aktarma
             KartlarıGöster(sonuc.ToList());//sonuçları kart olarak gösterme
 
         }
@@ -103,41 +101,6 @@ namespace etkinlikApp
             Filtrele();
         }
 
-        private void btnListemeEkleTiklandi_Click(object sender, EventArgs e)
-        {
-            if (Oturum.GirişYapanKullanıcı == null)
-            {
-                MessageBox.Show("Lütfen önce giriş yapın.");
-                return;
-            }
-
-            if (seciliEtkinlik == null)
-            {
-                MessageBox.Show("Lütfen bir etkinlik seçin.");
-                return;
-            }
-
-            Etkinlik secilenEtkinlik = seciliEtkinlik;
-
-
-            bool eklendiMi = ListeDeposu.ListeKaydiVarMi(Oturum.GirişYapanKullanıcı.Id, secilenEtkinlik.Id);
-
-            if (eklendiMi)
-            {
-                MessageBox.Show("Bu etkinlik zaten listenizde mevcut.");
-            }
-            else
-            {
-                ListeDeposu.ListeKaydiEkle(new ListeKaydi
-                {
-                    KullaniciId = Oturum.GirişYapanKullanıcı.Id,
-                    EtkinlikId = secilenEtkinlik.Id
-                });
-                MessageBox.Show("Etkinlik listenize eklendi.");
-            }
-
-        }
-
         private void KartlarıGöster(List<Etkinlik> liste)
         {
             flpEtkinlikler.Controls.Clear();
@@ -145,20 +108,6 @@ namespace etkinlikApp
             foreach (Etkinlik etkinlik in liste)
             {
                 Panel kart = KartOluştur(etkinlik);
-                kart.Tag = etkinlik;
-
-                EventHandler sec = (s, e) =>
-                {
-                    seciliEtkinlik = etkinlik;
-                    foreach (Control c in flpEtkinlikler.Controls)
-                        c.BackColor = SystemColors.Control;
-                    kart.BackColor = Color.LightSkyBlue;
-                };
-
-                kart.Click += sec;
-                foreach (Control alt in kart.Controls)
-                    alt.Click += sec;
-
                 flpEtkinlikler.Controls.Add(kart);
             }
 
@@ -209,13 +158,34 @@ namespace etkinlikApp
             lblAciklama.MaximumSize = new Size(360, 60);
             lblAciklama.AutoSize = true;
 
-
-            // Kartın listeme ekle butonunu oluştur
             Button btnListemeEkle = new Button();
             btnListemeEkle.Text = "Listeme Ekle";
             btnListemeEkle.Location = new Point(10, 240);
             btnListemeEkle.AutoSize = true;
-            btnListemeEkle.Click += btnListemeEkleTiklandi_Click;
+
+            btnListemeEkle.Click += (s, e) => //butonun click eventi için lambda ifadesi kullanıldı
+            {
+                if (Oturum.GirisYapanKullanıcı == null)
+                {
+                    MessageBox.Show("Lütfen önce giriş yapın.");
+                    return;
+                }
+                bool eklendiMi = ListeDeposu.ListeKaydiVarMi(Oturum.GirisYapanKullanıcı.Id, etkinlik.Id);
+                if (eklendiMi)
+                {
+                    MessageBox.Show("Bu etkinlik zaten listenizde mevcut.");
+                }
+                else
+                {
+                    ListeDeposu.ListeKaydiEkle(new ListeKaydi
+                    {
+                        KullaniciId = Oturum.GirisYapanKullanıcı.Id,
+                        EtkinlikId = etkinlik.Id
+                    });
+                    MessageBox.Show("Etkinlik listenize eklendi.");
+                }
+            };
+
 
             kart.Controls.Add(lblAd);
             kart.Controls.Add(lblTarih);
@@ -225,6 +195,7 @@ namespace etkinlikApp
             kart.Controls.Add(lblAciklama);
             kart.Controls.Add(btnListemeEkle);
             kart.Controls.Add(lblKategori);
+            kart.Controls.Add(btnListemeEkle);
             return kart;
         }
 
@@ -240,7 +211,7 @@ namespace etkinlikApp
 
         private void btnProfilim_Click(object sender, EventArgs e)
         {
-            if (Oturum.GirişYapanKullanıcı == null)
+            if (Oturum.GirisYapanKullanıcı == null)
             {
                 MessageBox.Show("Lütfen önce giriş yapın.");
                 return;

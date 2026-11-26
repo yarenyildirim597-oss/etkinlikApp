@@ -26,7 +26,7 @@ namespace etkinlikApp
 
             if (kullanici != null)
             {
-                Oturum.GirişYapanKullanıcı = kullanici; // Giriş yapan kullanıcıyı oturum değişkenine ata
+                Oturum.GirisYapanKullanıcı = kullanici; // Giriş yapan kullanıcıyı oturum değişkenine ata
                 AnaForm anaForm = new AnaForm();
                 anaForm.Show();
                 this.Hide();
@@ -41,7 +41,7 @@ namespace etkinlikApp
 
         private void btnMisafir_Click(object sender, EventArgs e)
         {
-            Oturum.GirişYapanKullanıcı = null; // Misafir olarak giriş yapıldığında kullanıcıyı null olarak ayarla
+            Oturum.GirisYapanKullanıcı = null; // Misafir olarak giriş yapıldığında kullanıcıyı null olarak ayarla
             AnaForm anaForm = new AnaForm();
             anaForm.Show();
             this.Hide();
@@ -56,27 +56,6 @@ namespace etkinlikApp
 
         }
 
-
-
-
-        private void GirisForm_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblHata_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtSifre_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblKullaniciAdi_Click(object sender, EventArgs e)
-        {
-
-        }
+        
     }
 }

@@ -8,7 +8,7 @@ namespace etkinlikApp.Data
     public static class ListeDeposu
     {
         public static string DosyaYolu { get; set; } =
-    Path.Combine(
+        Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "etkinlikApp", "listeKayitlari.json");
         public static List<Models.ListeKaydi> ListeKayitlari { get; set; } = new List<Models.ListeKaydi>();
@@ -19,6 +19,7 @@ namespace etkinlikApp.Data
             {
                 string json = File.ReadAllText(DosyaYolu);
                 ListeKayitlari = JsonSerializer.Deserialize<List<Models.ListeKaydi>>(json) ?? new List<Models.ListeKaydi>();
+                
             }
         }
 

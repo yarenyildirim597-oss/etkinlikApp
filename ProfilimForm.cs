@@ -19,10 +19,13 @@ namespace etkinlikApp
         }
         public void ProfilimForm_Load(object sender, EventArgs e)
         {
-            var kullanici = Oturum.GirişYapanKullanıcı;
+            var kullanici = Oturum.GirisYapanKullanıcı;
             lblKullaniciAdi.Text = kullanici.KullaniciAdi;
             lblRol.Text = kullanici.AdminMi ? "Admin" : "Normal Kullanıcı";
-            //lblListeSayisi.Text = ListeDeposu.KullaniciEtkinlikListesi.Count.ToString();
+
+            var kayitlar = ListeDeposu.KullaniciyaAitListeKayitlariniGetir(kullanici.Id);
+
+            lblListeSayisi.Text = kayitlar.Count.ToString();
             //lblDegerlendirmeSayisi.Text = DegerlendirmeDeposu.KullaniciDegerlendirmeleri.Count.ToString();
 
         }
