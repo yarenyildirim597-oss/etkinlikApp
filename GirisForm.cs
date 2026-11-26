@@ -27,9 +27,7 @@ namespace etkinlikApp
             if (kullanici != null)
             {
                 Oturum.GirisYapanKullanıcı = kullanici; // Giriş yapan kullanıcıyı oturum değişkenine ata
-                AnaForm anaForm = new AnaForm();
-                anaForm.Show();
-                this.Hide();
+                AnaFormuAc();
             }
 
             else
@@ -42,10 +40,30 @@ namespace etkinlikApp
         private void btnMisafir_Click(object sender, EventArgs e)
         {
             Oturum.GirisYapanKullanıcı = null; // Misafir olarak giriş yapıldığında kullanıcıyı null olarak ayarla
+            AnaFormuAc();
+        }
+
+        // Ana sayfayı açar, giriş ekranını gizler. Ana sayfa kapanınca:
+        // "Çıkış Yap" ile kapandıysa giriş ekranı geri gelir, ✕ ile kapandıysa uygulama kapanır.
+        // (Giriş ekranı gizli kalırsa uygulama arka planda çalışmaya devam ediyordu.)
+        private void AnaFormuAc()
+        {
             AnaForm anaForm = new AnaForm();
+            anaForm.FormClosed += (s, e) =>
+            {
+                if (anaForm.CikisYapildi)
+                {
+                    txtSifre.Clear();
+                    lblHata.Hide();
+                    this.Show();
+                }
+                else
+                {
+                    this.Close(); // giriş ekranı ana pencere olduğu için uygulama kapanır
+                }
+            };
             anaForm.Show();
             this.Hide();
-
         }
 
 
