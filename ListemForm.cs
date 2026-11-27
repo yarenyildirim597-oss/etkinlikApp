@@ -74,7 +74,7 @@ namespace etkinlikApp
             if (nudMaxFiyat.Value > 0)
                 sonuc = sonuc.Where(x => (decimal)x.Fiyat <= nudMaxFiyat.Value);
 
-            dgvListem.DataSource = sonuc.OrderBy(x => x.Tarih).ToList();
+            dgvListem.DataSource = sonuc.OrderBy(x => x.Id).ToList();
         }
 
         private void btnFiltrele_Click(object sender, EventArgs e)
