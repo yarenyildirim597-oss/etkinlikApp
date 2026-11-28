@@ -48,6 +48,7 @@
             flpEtkinlikler = new FlowLayoutPanel();
             pnlAlt = new Panel();
             btnYönetici = new Button();
+            btnCikis = new Button();
             btnProfilim = new Button();
             btnEtkinlikler = new Button();
             btnListem = new Button();
@@ -211,6 +212,7 @@
             // 
             pnlAlt.BackColor = Color.Lavender;
             pnlAlt.Controls.Add(btnYönetici);
+            pnlAlt.Controls.Add(btnCikis);
             pnlAlt.Controls.Add(btnProfilim);
             pnlAlt.Controls.Add(btnEtkinlikler);
             pnlAlt.Controls.Add(btnListem);
@@ -230,7 +232,17 @@
             btnYönetici.Text = "Yönetici (sadece admin)";
             btnYönetici.UseVisualStyleBackColor = true;
             btnYönetici.Click += btnYönetici_Click;
-            // 
+            //
+            // btnCikis
+            //
+            btnCikis.Location = new Point(60, 29);
+            btnCikis.Name = "btnCikis";
+            btnCikis.Size = new Size(180, 46);
+            btnCikis.TabIndex = 5;
+            btnCikis.Text = "Çıkış Yap";
+            btnCikis.UseVisualStyleBackColor = true;
+            btnCikis.Click += btnCikis_Click;
+            //
             // btnProfilim
             // 
             btnProfilim.Location = new Point(1219, 29);
@@ -324,6 +336,7 @@
         private Label label1;
         private FlowLayoutPanel flpEtkinlikler;
         private Panel pnlAlt;
+        private Button btnCikis;
         private Button btnProfilim;
         private Button btnListem;
         private Button btnEtkinlikler;

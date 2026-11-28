@@ -16,6 +16,11 @@ namespace etkinlikApp
     public partial class AnaForm : Form
     {   
         private Etkinlik seciliEtkinlik;
+
+        // Form "Çıkış Yap" ile mi kapandı, yoksa ✕ ile mi? GirisForm buna bakarak
+        // giriş ekranına döner ya da uygulamayı kapatır.
+        public bool CikisYapildi { get; private set; }
+
         public AnaForm()
         {
             InitializeComponent();
@@ -233,6 +238,15 @@ namespace etkinlikApp
             profilimForm.ShowDialog();
         }
 
+        // Giriş yapmış kullanıcı için "Çıkış Yap", misafir için "Giriş Yap":
+        // ikisi de oturumu kapatıp giriş ekranına döner.
+        private void btnCikis_Click(object sender, EventArgs e)
+        {
+            Oturum.GirisYapanKullanıcı = null;
+            CikisYapildi = true;
+            Close();
+        }
+
         public void btnYönetici_Click(object sender, EventArgs e)
         {
             using (var f = new YöneticiForm())
@@ -244,6 +258,7 @@ namespace etkinlikApp
         private void ArayuzuGuncelle()
         {
             btnYönetici.Visible = Oturum.AdminMi;
+            btnCikis.Text = Oturum.GirisYapmışMı ? "Çıkış Yap" : "Giriş Yap";
         }
 
         private void btnListem_Click(object sender, EventArgs e)
