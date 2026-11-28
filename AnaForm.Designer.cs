@@ -51,6 +51,7 @@
             btnProfilim = new Button();
             btnEtkinlikler = new Button();
             btnListem = new Button();
+            btnDegerlendirmelerim = new Button();
             ((System.ComponentModel.ISupportInitialize)nudMaxFiyat).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudMinFiyat).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -213,6 +214,7 @@
             pnlAlt.Controls.Add(btnProfilim);
             pnlAlt.Controls.Add(btnEtkinlikler);
             pnlAlt.Controls.Add(btnListem);
+            pnlAlt.Controls.Add(btnDegerlendirmelerim);
             pnlAlt.Location = new Point(-18, 894);
             pnlAlt.Name = "pnlAlt";
             pnlAlt.Size = new Size(2298, 128);
@@ -257,7 +259,17 @@
             btnListem.Text = "Listem";
             btnListem.UseVisualStyleBackColor = true;
             btnListem.Click += btnListem_Click;
-            // 
+            //
+            // btnDegerlendirmelerim
+            //
+            btnDegerlendirmelerim.Location = new Point(977, 29);
+            btnDegerlendirmelerim.Name = "btnDegerlendirmelerim";
+            btnDegerlendirmelerim.Size = new Size(236, 46);
+            btnDegerlendirmelerim.TabIndex = 4;
+            btnDegerlendirmelerim.Text = "Değerlendirmelerim";
+            btnDegerlendirmelerim.UseVisualStyleBackColor = true;
+            btnDegerlendirmelerim.Click += btnDegerlendirmelerim_Click;
+            //
             // AnaForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -316,5 +328,6 @@
         private Button btnListem;
         private Button btnEtkinlikler;
         private Button btnYönetici;
+        private Button btnDegerlendirmelerim;
     }
 }

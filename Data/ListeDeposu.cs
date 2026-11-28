@@ -25,6 +25,7 @@ namespace etkinlikApp.Data
 
         public static void ListeKayitlariniKaydet()
         {
+            Directory.CreateDirectory(Path.GetDirectoryName(DosyaYolu)!); // Klasör yoksa oluştur (ilk çalıştırmada yok)
             string json = JsonSerializer.Serialize(ListeKayitlari);
             File.WriteAllText(DosyaYolu, json);
         }

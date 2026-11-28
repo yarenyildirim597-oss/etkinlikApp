@@ -135,6 +135,18 @@ namespace etkinlikApp
             lblAd.Font = new Font("Arial", 12, FontStyle.Bold);
             lblAd.Location = new Point(10, 40);
             lblAd.AutoSize = true;
+
+            // Ortalama puan (Değerlendirmelerim bölümünden gelir)
+            double? ortalamaPuan = DegerlendirmeDeposu.OrtalamaPuan(etkinlik.Id);
+            int degerlendirmeSayisi = DegerlendirmeDeposu.EtkinliginDegerlendirmeleri(etkinlik.Id).Count;
+            Label lblPuan = new Label();
+            lblPuan.Text = ortalamaPuan == null
+                ? "Henüz değerlendirilmedi"
+                : $"★ {ortalamaPuan:0.0}  ({degerlendirmeSayisi} değerlendirme)";
+            lblPuan.ForeColor = ortalamaPuan == null ? Color.Gray : Color.Goldenrod;
+            lblPuan.Location = new Point(10, 8);
+            lblPuan.AutoSize = true;
+
             Label lblKategori = new Label();
             lblKategori.Text = etkinlik.Kategori.ToString();
             lblKategori.Location = new Point(10, 80);
@@ -188,6 +200,7 @@ namespace etkinlikApp
 
 
             kart.Controls.Add(lblAd);
+            kart.Controls.Add(lblPuan);
             kart.Controls.Add(lblTarih);
             kart.Controls.Add(lblFiyat);
             kart.Controls.Add(lblMekan);
@@ -237,6 +250,20 @@ namespace etkinlikApp
         {
             ListemForm listemForm = new ListemForm();
             listemForm.ShowDialog();
+        }
+
+        private void btnDegerlendirmelerim_Click(object sender, EventArgs e)
+        {
+            if (Oturum.GirisYapanKullanıcı == null)
+            {
+                MessageBox.Show("Değerlendirme yapmak için lütfen önce giriş yapın.");
+                return;
+            }
+            using (var degerlendirmeForm = new DegerlendirmeForm())
+            {
+                degerlendirmeForm.ShowDialog();
+            }
+            Filtrele(); // kartlardaki ortalama puanlar güncellensin
         }
     }
 }
