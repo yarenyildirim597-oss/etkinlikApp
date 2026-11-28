@@ -15,7 +15,8 @@ namespace etkinlikApp.Data
             new Models.Etkinlik { Id = 4, Ad = "Sanat Sergisi", Kategori = Models.Kategori.Sergi, Ilce = "Beyoğlu", Fiyat = 30.00m, Tarih = new DateTime(2026, 11, 20), Mekan = "Pera Müzesi", Aciklama = "Sanat Sergisi" },
             new Models.Etkinlik { Id = 5, Ad = "Opera Gösterisi", Kategori = Models.Kategori.Opera, Ilce = "Fatih", Fiyat = 200.00m, Tarih = new DateTime(2027, 1, 15), Mekan = "Süreyya Operası", Aciklama = "Opera Gösterisi" },
             new Models.Etkinlik { Id = 6, Ad = "Bale Performansı", Kategori = Models.Kategori.Bale, Ilce = "Kadıköy", Fiyat = 180.00m, Tarih = new DateTime(2027, 1, 5), Mekan = "Kadıköy Halk Eğitim Merkezi", Aciklama = "Bale Performansı" },
-            new Models.Etkinlik { Id = 7, Ad = "Stand-Up Gösterisi", Kategori = Models.Kategori.StandUp, Ilce = "Beşiktaş", Fiyat = 80.00m, Tarih = new DateTime(2026, 12, 10), Mekan = "Beşiktaş Kültür Merkezi", Aciklama = "Stand-Up Gösterisi" }
+            new Models.Etkinlik { Id = 7, Ad = "Stand-Up Gösterisi", Kategori = Models.Kategori.StandUp, Ilce = "Beşiktaş", Fiyat = 80.00m, Tarih = new DateTime(2026, 12, 10), Mekan = "Beşiktaş Kültür Merkezi", Aciklama = "Stand-Up Gösterisi" },
+            new Models.Etkinlik { Id = 8, Ad = "Müzik Festivali", Kategori = Models.Kategori.Konser, Ilce = "Kadıköy", Fiyat = 150.00m, Tarih = new DateTime(2026, 11, 20), Mekan = "Kadıköy Kültür Merkezi", Aciklama = "Müzik Festivali" }
         };
         public static List<Models.Etkinlik> Hepsi()
         {

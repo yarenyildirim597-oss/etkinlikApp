@@ -52,8 +52,8 @@ namespace etkinlikApp
             cmbIlce.SelectedIndex = 0;
 
             // Tarih aralığı
-            dtpBaslangic.Value = DateTime.Today;
-            dtpBitis.Value = DateTime.Today.AddMonths(3);
+            dtpBaslangic.Value = DateTime.Today.AddYears(-1);
+            dtpBitis.Value = DateTime.Today.AddYears(1);
 
 
             Filtrele();
@@ -101,8 +101,8 @@ namespace etkinlikApp
             cmbIlce.SelectedIndex = 0;
             nudMinFiyat.Value = 0;
             nudMaxFiyat.Value = 0;
-            dtpBaslangic.Value = DateTime.Today;
-            dtpBitis.Value = DateTime.Today.AddMonths(3);
+            dtpBaslangic.Value = DateTime.Today.AddYears(-1);
+            dtpBitis.Value = DateTime.Today.AddYears(1);
             Filtrele();
         }
 
@@ -263,6 +263,11 @@ namespace etkinlikApp
 
         private void btnListem_Click(object sender, EventArgs e)
         {
+            if (Oturum.GirisYapanKullanıcı == null)
+            {
+                MessageBox.Show("Lütfen önce giriş yapın.");
+                return;
+            }
             ListemForm listemForm = new ListemForm();
             listemForm.ShowDialog();
         }
