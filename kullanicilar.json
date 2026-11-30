@@ -1,0 +1,14 @@
+{
+  {
+    "Id": 1,
+    "KullaniciAdi": "admin",
+    "Sifre": "1234",
+    "AdminMi": true
+  },
+  {
+    "Id": 2,
+    "KullaniciAdi": "yaren",
+    "Sifre": "123",
+    "AdminMi": false
+  }
+}

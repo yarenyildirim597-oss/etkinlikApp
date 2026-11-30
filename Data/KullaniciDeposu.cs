@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.IO;
 using System.Text.Json;//dosyadan veri okuma ve yazma işlemleri için gerekli kütüphane 
 using etkinlikApp.Models;
-
 
 namespace etkinlikApp.Data
 {
