@@ -37,9 +37,10 @@
             label2 = new Label();
             lblListeSayisi = new Label();
             panel2 = new Panel();
+            label1 = new Label();
             dgvDegerlendirmelerim = new DataGridView();
             btnKapat = new Button();
-            label1 = new Label();
+            btnDegerlendirmeSil = new Button();
             ((System.ComponentModel.ISupportInitialize)pbProfilLogosu).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -121,10 +122,19 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(403, 144);
             panel2.TabIndex = 7;
-            panel2.Paint += panel2_Paint;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(3, 32);
+            label1.Name = "label1";
+            label1.Size = new Size(350, 32);
+            label1.TabIndex = 6;
+            label1.Text = "Değerlendirdiğim Etkinlik Sayısı";
             // 
             // dgvDegerlendirmelerim
             // 
+            dgvDegerlendirmelerim.BackgroundColor = Color.LavenderBlush;
             dgvDegerlendirmelerim.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDegerlendirmelerim.Location = new Point(58, 326);
             dgvDegerlendirmelerim.Name = "dgvDegerlendirmelerim";
@@ -142,14 +152,15 @@
             btnKapat.UseVisualStyleBackColor = true;
             btnKapat.Click += btnKapat_Click;
             // 
-            // label1
+            // btnDegerlendirmeSil
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(3, 32);
-            label1.Name = "label1";
-            label1.Size = new Size(350, 32);
-            label1.TabIndex = 6;
-            label1.Text = "Değerlendirdiğim Etkinlik Sayısı";
+            btnDegerlendirmeSil.Location = new Point(485, 887);
+            btnDegerlendirmeSil.Name = "btnDegerlendirmeSil";
+            btnDegerlendirmeSil.Size = new Size(271, 46);
+            btnDegerlendirmeSil.TabIndex = 10;
+            btnDegerlendirmeSil.Text = "Değerlendirmemi Sil";
+            btnDegerlendirmeSil.UseVisualStyleBackColor = true;
+            btnDegerlendirmeSil.Click += btnDegerlendirmeSil_Click;
             // 
             // ProfilimForm
             // 
@@ -157,6 +168,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LavenderBlush;
             ClientSize = new Size(1585, 965);
+            Controls.Add(btnDegerlendirmeSil);
             Controls.Add(btnKapat);
             Controls.Add(dgvDegerlendirmelerim);
             Controls.Add(panel2);
@@ -188,5 +200,6 @@
         private Button btnKapat;
         private Label label2;
         private Label label1;
+        private Button btnDegerlendirmeSil;
     }
 }

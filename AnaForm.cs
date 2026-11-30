@@ -237,6 +237,7 @@ namespace etkinlikApp
             }
             ProfilimForm profilimForm = new ProfilimForm();
             profilimForm.ShowDialog();
+            Filtrele(); // kartlardaki ortalama puanlar güncellensin
         }
 
         // Giriş yapmış kullanıcı için "Çıkış Yap", misafir için "Giriş Yap":
