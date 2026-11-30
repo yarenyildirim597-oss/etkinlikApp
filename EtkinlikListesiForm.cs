@@ -20,6 +20,7 @@ namespace etkinlikApp
         {
             btnEtkinlikDuzenle.Visible = Oturum.AdminMi;
             dgvEtkinlikler.DataSource = EtkinlikDeposu.Hepsi();
+            ListeyiYenile();
         }
 
         private void btnEtkinlikDuzenle_Click(object sender, EventArgs e)
@@ -30,10 +31,18 @@ namespace etkinlikApp
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            using (EtkinlikDüzenlemeForm frm = new EtkinlikDüzenlemeForm())
+            {
+                frm.ShowDialog();
+            }
 
-            EtkinlikDüzenlemeForm frm = new EtkinlikDüzenlemeForm();
-            frm.Show();
+            ListeyiYenile();
 
+        }
+        private void ListeyiYenile()
+        {
+            dgvEtkinlikler.DataSource = null;
+            dgvEtkinlikler.DataSource = EtkinlikDeposu.Hepsi();
         }
     }
 }

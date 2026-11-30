@@ -50,7 +50,6 @@
             btnYönetici = new Button();
             btnCikis = new Button();
             btnProfilim = new Button();
-            btnEtkinlikler = new Button();
             btnListem = new Button();
             btnDegerlendirmelerim = new Button();
             ((System.ComponentModel.ISupportInitialize)nudMaxFiyat).BeginInit();
@@ -203,9 +202,9 @@
             flpEtkinlikler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             flpEtkinlikler.AutoScroll = true;
             flpEtkinlikler.BackColor = Color.LavenderBlush;
-            flpEtkinlikler.Location = new Point(83, 251);
+            flpEtkinlikler.Location = new Point(83, 242);
             flpEtkinlikler.Name = "flpEtkinlikler";
-            flpEtkinlikler.Size = new Size(1605, 866);
+            flpEtkinlikler.Size = new Size(1540, 577);
             flpEtkinlikler.TabIndex = 18;
             // 
             // pnlAlt
@@ -214,14 +213,12 @@
             pnlAlt.Controls.Add(btnYönetici);
             pnlAlt.Controls.Add(btnCikis);
             pnlAlt.Controls.Add(btnProfilim);
-            pnlAlt.Controls.Add(btnEtkinlikler);
             pnlAlt.Controls.Add(btnListem);
             pnlAlt.Controls.Add(btnDegerlendirmelerim);
             pnlAlt.Location = new Point(-18, 894);
             pnlAlt.Name = "pnlAlt";
             pnlAlt.Size = new Size(2298, 128);
             pnlAlt.TabIndex = 19;
-            pnlAlt.Paint += panel1_Paint;
             // 
             // btnYönetici
             // 
@@ -229,7 +226,7 @@
             btnYönetici.Name = "btnYönetici";
             btnYönetici.Size = new Size(276, 46);
             btnYönetici.TabIndex = 3;
-            btnYönetici.Text = "Yönetici (sadece admin)";
+            btnYönetici.Text = "Ayarlar(sadece admin)";
             btnYönetici.UseVisualStyleBackColor = true;
             btnYönetici.Click += btnYönetici_Click;
             // 
@@ -252,16 +249,6 @@
             btnProfilim.Text = "Profilim";
             btnProfilim.UseVisualStyleBackColor = true;
             btnProfilim.Click += btnProfilim_Click;
-            // 
-            // btnEtkinlikler
-            // 
-            btnEtkinlikler.Location = new Point(384, 29);
-            btnEtkinlikler.Name = "btnEtkinlikler";
-            btnEtkinlikler.Size = new Size(150, 46);
-            btnEtkinlikler.TabIndex = 0;
-            btnEtkinlikler.Text = "Etkinlikler";
-            btnEtkinlikler.UseVisualStyleBackColor = true;
-            btnEtkinlikler.Click += btnEtkinlikler_Click;
             // 
             // btnListem
             // 
@@ -340,7 +327,6 @@
         private Button btnCikis;
         private Button btnProfilim;
         private Button btnListem;
-        private Button btnEtkinlikler;
         private Button btnYönetici;
         private Button btnDegerlendirmelerim;
     }
