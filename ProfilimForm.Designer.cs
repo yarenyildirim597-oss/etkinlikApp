@@ -39,6 +39,7 @@
             panel2 = new Panel();
             dgvDegerlendirmelerim = new DataGridView();
             btnKapat = new Button();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)pbProfilLogosu).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -76,11 +77,12 @@
             // lblDegerlendirmeSayisi
             // 
             lblDegerlendirmeSayisi.AutoSize = true;
-            lblDegerlendirmeSayisi.Location = new Point(28, 56);
+            lblDegerlendirmeSayisi.Font = new Font("Rockwell", 12F, FontStyle.Bold);
+            lblDegerlendirmeSayisi.Location = new Point(3, 79);
             lblDegerlendirmeSayisi.Name = "lblDegerlendirmeSayisi";
-            lblDegerlendirmeSayisi.Size = new Size(78, 32);
+            lblDegerlendirmeSayisi.Size = new Size(392, 39);
             lblDegerlendirmeSayisi.TabIndex = 5;
-            lblDegerlendirmeSayisi.Text = "label2";
+            lblDegerlendirmeSayisi.Text = "lblDegerlendirmeSayisi";
             // 
             // panel1
             // 
@@ -88,7 +90,7 @@
             panel1.Controls.Add(label2);
             panel1.Controls.Add(lblListeSayisi);
             panel1.ForeColor = SystemColors.ControlText;
-            panel1.Location = new Point(849, 56);
+            panel1.Location = new Point(828, 56);
             panel1.Name = "panel1";
             panel1.Size = new Size(303, 144);
             panel1.TabIndex = 6;
@@ -113,11 +115,13 @@
             // panel2
             // 
             panel2.BackColor = Color.Lavender;
+            panel2.Controls.Add(label1);
             panel2.Controls.Add(lblDegerlendirmeSayisi);
-            panel2.Location = new Point(1210, 56);
+            panel2.Location = new Point(1170, 56);
             panel2.Name = "panel2";
-            panel2.Size = new Size(303, 144);
+            panel2.Size = new Size(403, 144);
             panel2.TabIndex = 7;
+            panel2.Paint += panel2_Paint;
             // 
             // dgvDegerlendirmelerim
             // 
@@ -125,7 +129,7 @@
             dgvDegerlendirmelerim.Location = new Point(58, 326);
             dgvDegerlendirmelerim.Name = "dgvDegerlendirmelerim";
             dgvDegerlendirmelerim.RowHeadersWidth = 82;
-            dgvDegerlendirmelerim.Size = new Size(1455, 525);
+            dgvDegerlendirmelerim.Size = new Size(1515, 525);
             dgvDegerlendirmelerim.TabIndex = 8;
             // 
             // btnKapat
@@ -137,6 +141,15 @@
             btnKapat.Text = "Kapat";
             btnKapat.UseVisualStyleBackColor = true;
             btnKapat.Click += btnKapat_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(3, 32);
+            label1.Name = "label1";
+            label1.Size = new Size(350, 32);
+            label1.TabIndex = 6;
+            label1.Text = "Değerlendirdiğim Etkinlik Sayısı";
             // 
             // ProfilimForm
             // 
@@ -174,5 +187,6 @@
         private DataGridView dgvDegerlendirmelerim;
         private Button btnKapat;
         private Label label2;
+        private Label label1;
     }
 }

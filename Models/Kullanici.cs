@@ -11,6 +11,6 @@ namespace etkinlikApp.Models
         public string KullaniciAdi { get; set; }
         public bool AdminMi { get; set; }
         public string Sifre { get; set; }
-        
+        public DateTime? SonGiris { get; set; }
     }
 }

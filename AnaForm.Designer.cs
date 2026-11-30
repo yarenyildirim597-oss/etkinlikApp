@@ -232,9 +232,9 @@
             btnYönetici.Text = "Yönetici (sadece admin)";
             btnYönetici.UseVisualStyleBackColor = true;
             btnYönetici.Click += btnYönetici_Click;
-            //
+            // 
             // btnCikis
-            //
+            // 
             btnCikis.Location = new Point(60, 29);
             btnCikis.Name = "btnCikis";
             btnCikis.Size = new Size(180, 46);
@@ -242,7 +242,7 @@
             btnCikis.Text = "Çıkış Yap";
             btnCikis.UseVisualStyleBackColor = true;
             btnCikis.Click += btnCikis_Click;
-            //
+            // 
             // btnProfilim
             // 
             btnProfilim.Location = new Point(1219, 29);
@@ -261,6 +261,7 @@
             btnEtkinlikler.TabIndex = 0;
             btnEtkinlikler.Text = "Etkinlikler";
             btnEtkinlikler.UseVisualStyleBackColor = true;
+            btnEtkinlikler.Click += btnEtkinlikler_Click;
             // 
             // btnListem
             // 
@@ -271,9 +272,9 @@
             btnListem.Text = "Listem";
             btnListem.UseVisualStyleBackColor = true;
             btnListem.Click += btnListem_Click;
-            //
+            // 
             // btnDegerlendirmelerim
-            //
+            // 
             btnDegerlendirmelerim.Location = new Point(977, 29);
             btnDegerlendirmelerim.Name = "btnDegerlendirmelerim";
             btnDegerlendirmelerim.Size = new Size(236, 46);
@@ -281,7 +282,7 @@
             btnDegerlendirmelerim.Text = "Değerlendirmelerim";
             btnDegerlendirmelerim.UseVisualStyleBackColor = true;
             btnDegerlendirmelerim.Click += btnDegerlendirmelerim_Click;
-            //
+            // 
             // AnaForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);

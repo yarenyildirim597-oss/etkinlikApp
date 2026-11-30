@@ -14,7 +14,7 @@ using System.IO;
 namespace etkinlikApp
 {
     public partial class AnaForm : Form
-    {   
+    {
         private Etkinlik seciliEtkinlik;
 
         // Form "Çıkış Yap" ile mi kapandı, yoksa ✕ ile mi? GirisForm buna bakarak
@@ -35,6 +35,7 @@ namespace etkinlikApp
 
         private void AnaForm_Load(object sender, EventArgs e)
         {
+            btnEtkinlikler.Visible = Oturum.AdminMi;
             ArayuzuGuncelle();
             this.Text = "Etkinlik Uygulaması - Hoşgeldiniz " + (Oturum.GirisYapanKullanıcı != null ? Oturum.GirisYapanKullanıcı.KullaniciAdi : "Misafir");
 
@@ -284,6 +285,31 @@ namespace etkinlikApp
                 degerlendirmeForm.ShowDialog();
             }
             Filtrele(); // kartlardaki ortalama puanlar güncellensin
+        }
+
+        private void btnEtkinlikler_Click(object sender, EventArgs e)
+        {
+            if (!Oturum.AdminMi)
+            {
+                MessageBox.Show("Bu işlem için admin yetkisi gerekli.", "Yetkisiz",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            EtkinlikListesiForm frm = new EtkinlikListesiForm();
+            frm.Show();
+        }
+        private void btnDuzenle_Click(object sender, EventArgs e)
+        {
+
+            if (!Oturum.AdminMi)
+            {
+                MessageBox.Show("Bu işlem için admin yetkisi gerekli.", "Yetkisiz",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            EtkinlikDüzenlemeForm frm = new EtkinlikDüzenlemeForm();
+            frm.Show();
         }
     }
 }

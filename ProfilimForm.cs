@@ -24,16 +24,23 @@ namespace etkinlikApp
             lblRol.Text = kullanici.AdminMi ? "Admin" : "Normal Kullanıcı";
 
             var kayitlar = ListeDeposu.KullaniciyaAitListeKayitlariniGetir(kullanici.Id);
+            var değerlendirme_kayitları = ListeDeposu.KullaniciyaAitListeKayitlariniGetir(kullanici.Id);
 
             lblListeSayisi.Text = kayitlar.Count.ToString();
-            //lblDegerlendirmeSayisi.Text = DegerlendirmeDeposu.KullaniciDegerlendirmeleri.Count.ToString();
+            lblDegerlendirmeSayisi.Text = değerlendirme_kayitları.Count.ToString();
+
 
         }
 
         private void btnKapat_Click(object sender, EventArgs e)
         {
             Close();
-            
+
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

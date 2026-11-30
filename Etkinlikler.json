@@ -1,0 +1,82 @@
+[
+  {
+    "Id": 1,
+    "Ad": "Perma Konseri",
+    "Kategori": "Konser",
+    "Ilce": "Bostanlı",
+    "Fiyat": 980.00,
+    "Tarih": "2027-01-06T00:00:00",
+    "Mekan": "Bostanlı Fuat Taşer Tiyatrosu",
+    "Aciklama": "PERMAVERSE turnesi başlıyor!!!"
+  },
+  {
+    "Id": 2,
+    "Ad": "Çok Güzel Hareketler 2",
+    "Kategori": "Tiyatro",
+    "Ilce": "Bostanlı",
+    "Fiyat": 100.00,
+    "Tarih": "2026-11-18T00:00:00",
+    "Mekan": "Bostanlı Fuat Taşer Tiyatrosu",
+    "Aciklama": "BKM Mutfak'ın 20 kişiden oluşan ekibi, atölyeden yeni çıkan skeçleri ile şehrinizde, sizlerle."
+  },
+  {
+    "Id": 3,
+    "Ad": "Sinema Gösterimi",
+    "Kategori": "Sinema",
+    "Ilce": "Şişli",
+    "Fiyat": 50.00,
+    "Tarih": "2026-12-05T00:00:00",
+    "Mekan": "Cevahir Sineması",
+    "Aciklama": "Sinema Gösterimi"
+  },
+  {
+    "Id": 4,
+    "Ad": "Sanat Sergisi",
+    "Kategori": "Sergi",
+    "Ilce": "Beyoğlu",
+    "Fiyat": 30.00,
+    "Tarih": "2026-11-20T00:00:00",
+    "Mekan": "Pera Müzesi",
+    "Aciklama": "Sanat Sergisi"
+  },
+  {
+    "Id": 5,
+    "Ad": "Opera Gösterisi",
+    "Kategori": "Opera",
+    "Ilce": "Fatih",
+    "Fiyat": 200.00,
+    "Tarih": "2027-01-15T00:00:00",
+    "Mekan": "Süreyya Operası",
+    "Aciklama": "Opera Gösterisi"
+  },
+  {
+    "Id": 6,
+    "Ad": "Bale Performansı",
+    "Kategori": "Bale",
+    "Ilce": "Kadıköy",
+    "Fiyat": 180.00,
+    "Tarih": "2027-01-05T00:00:00",
+    "Mekan": "Kadıköy Halk Eğitim Merkezi",
+    "Aciklama": "Bale Performansı"
+  },
+  {
+    "Id": 7,
+    "Ad": "Stand-Up Gösterisi",
+    "Kategori": "StandUp",
+    "Ilce": "Beşiktaş",
+    "Fiyat": 80.00,
+    "Tarih": "2026-12-10T00:00:00",
+    "Mekan": "Beşiktaş Kültür Merkezi",
+    "Aciklama": "Stand-Up Gösterisi"
+  },
+  {
+    "Id": 8,
+    "Ad": "Müzik Festivali",
+    "Kategori": "Konser",
+    "Ilce": "Kadıköy",
+    "Fiyat": 150.00,
+    "Tarih": "2026-11-20T00:00:00",
+    "Mekan": "Kadıköy Kültür Merkezi",
+    "Aciklama": "Müzik Festivali"
+  }
+]

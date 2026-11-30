@@ -26,6 +26,8 @@ namespace etkinlikApp
 
             if (kullanici != null)
             {
+                kullanici.SonGiris = DateTime.Now;
+                KullaniciDeposu.Kaydet();
                 Oturum.GirisYapanKullanıcı = kullanici; // Giriş yapan kullanıcıyı oturum değişkenine ata
                 AnaFormuAc();
             }
