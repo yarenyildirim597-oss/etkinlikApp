@@ -79,6 +79,13 @@ namespace etkinlikApp
 
         private void btnFiltrele_Click(object sender, EventArgs e)
         {
+            // Max fiyat 0 ise üst sınır yok demektir
+            if (nudMaxFiyat.Value > 0 && nudMinFiyat.Value > nudMaxFiyat.Value)
+            {
+                MessageBox.Show("Min fiyat, max fiyattan büyük olamaz.");
+                return;
+            }
+
             ListeyiYenile();
         }
 

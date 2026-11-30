@@ -90,6 +90,7 @@
             // 
             nudMinFiyat.Location = new Point(534, 119);
             nudMinFiyat.Margin = new Padding(5);
+            nudMinFiyat.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudMinFiyat.Name = "nudMinFiyat";
             nudMinFiyat.Size = new Size(141, 39);
             nudMinFiyat.TabIndex = 4;
@@ -98,6 +99,7 @@
             // 
             nudMaxFiyat.Location = new Point(708, 119);
             nudMaxFiyat.Margin = new Padding(5);
+            nudMaxFiyat.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudMaxFiyat.Name = "nudMaxFiyat";
             nudMaxFiyat.Size = new Size(141, 39);
             nudMaxFiyat.TabIndex = 5;
