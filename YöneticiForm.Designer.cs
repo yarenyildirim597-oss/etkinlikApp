@@ -28,46 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblKullaniciAdi = new Label();
-            lblGirisZamani = new Label();
-            dgvGirisler = new DataGridView();
             btnEtkinlikler = new Button();
-            ((System.ComponentModel.ISupportInitialize)dgvGirisler).BeginInit();
+            btnKullanicilar = new Button();
+            lblAdminAyarlari = new Label();
             SuspendLayout();
-            // 
-            // lblKullaniciAdi
-            // 
-            lblKullaniciAdi.AutoSize = true;
-            lblKullaniciAdi.Location = new Point(810, 228);
-            lblKullaniciAdi.Name = "lblKullaniciAdi";
-            lblKullaniciAdi.Size = new Size(145, 32);
-            lblKullaniciAdi.TabIndex = 0;
-            lblKullaniciAdi.Text = "Kullanıcı Adı";
-            // 
-            // lblGirisZamani
-            // 
-            lblGirisZamani.AutoSize = true;
-            lblGirisZamani.Location = new Point(706, 316);
-            lblGirisZamani.Name = "lblGirisZamani";
-            lblGirisZamani.Size = new Size(60, 32);
-            lblGirisZamani.TabIndex = 1;
-            lblGirisZamani.Text = "Giriş";
-            // 
-            // dgvGirisler
-            // 
-            dgvGirisler.AllowUserToAddRows = false;
-            dgvGirisler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvGirisler.Location = new Point(265, 112);
-            dgvGirisler.Name = "dgvGirisler";
-            dgvGirisler.ReadOnly = true;
-            dgvGirisler.RowHeadersWidth = 82;
-            dgvGirisler.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvGirisler.Size = new Size(480, 300);
-            dgvGirisler.TabIndex = 2;
             // 
             // btnEtkinlikler
             // 
-            btnEtkinlikler.Location = new Point(203, 366);
+            btnEtkinlikler.Location = new Point(60, 106);
             btnEtkinlikler.Name = "btnEtkinlikler";
             btnEtkinlikler.Size = new Size(150, 46);
             btnEtkinlikler.TabIndex = 3;
@@ -75,28 +43,44 @@
             btnEtkinlikler.UseVisualStyleBackColor = true;
             btnEtkinlikler.Click += btnEtkinlikler_Click;
             // 
+            // btnKullanicilar
+            // 
+            btnKullanicilar.Location = new Point(60, 191);
+            btnKullanicilar.Name = "btnKullanicilar";
+            btnKullanicilar.Size = new Size(150, 46);
+            btnKullanicilar.TabIndex = 4;
+            btnKullanicilar.Text = "Kullanıcılar";
+            btnKullanicilar.UseVisualStyleBackColor = true;
+            btnKullanicilar.Click += btnKullanicilar_Click;
+            // 
+            // lblAdminAyarlari
+            // 
+            lblAdminAyarlari.AutoSize = true;
+            lblAdminAyarlari.Location = new Point(60, 33);
+            lblAdminAyarlari.Name = "lblAdminAyarlari";
+            lblAdminAyarlari.Size = new Size(265, 32);
+            lblAdminAyarlari.TabIndex = 5;
+            lblAdminAyarlari.Text = "Düzenleme Seçenekleri";
+            // 
             // YöneticiForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(2795, 919);
+            BackColor = Color.LavenderBlush;
+            ClientSize = new Size(557, 309);
+            Controls.Add(lblAdminAyarlari);
+            Controls.Add(btnKullanicilar);
             Controls.Add(btnEtkinlikler);
-            Controls.Add(dgvGirisler);
-            Controls.Add(lblGirisZamani);
-            Controls.Add(lblKullaniciAdi);
             Name = "YöneticiForm";
             Text = "YöneticiForm";
             Load += YöneticiForm_Load;
-            ((System.ComponentModel.ISupportInitialize)dgvGirisler).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Label lblKullaniciAdi;
-        private Label lblGirisZamani;
-        private DataGridView dgvGirisler;
         private Button btnEtkinlikler;
+        private Button btnKullanicilar;
+        private Label lblAdminAyarlari;
     }
 }

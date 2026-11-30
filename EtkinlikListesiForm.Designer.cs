@@ -36,6 +36,7 @@
             // dgvEtkinlikler
             // 
             dgvEtkinlikler.AllowUserToAddRows = false;
+            dgvEtkinlikler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvEtkinlikler.BackgroundColor = Color.LavenderBlush;
             dgvEtkinlikler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEtkinlikler.Location = new Point(6, 12);

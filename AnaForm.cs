@@ -35,7 +35,6 @@ namespace etkinlikApp
 
         private void AnaForm_Load(object sender, EventArgs e)
         {
-            btnEtkinlikler.Visible = Oturum.AdminMi;
             ArayuzuGuncelle();
             this.Text = "Etkinlik Uygulaması - Hoşgeldiniz " + (Oturum.GirisYapanKullanıcı != null ? Oturum.GirisYapanKullanıcı.KullaniciAdi : "Misafir");
 
@@ -217,17 +216,6 @@ namespace etkinlikApp
             kart.Controls.Add(btnListemeEkle);
             return kart;
         }
-
-        private void dgvEtkinlikler_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
         private void btnProfilim_Click(object sender, EventArgs e)
         {
             if (Oturum.GirisYapanKullanıcı == null)
