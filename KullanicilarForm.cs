@@ -10,6 +10,8 @@ namespace etkinlikApp
         public KullanicilarForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            StartPosition = FormStartPosition.CenterParent;
         }
 
         private void KullanicilarForm_Load(object sender, EventArgs e)

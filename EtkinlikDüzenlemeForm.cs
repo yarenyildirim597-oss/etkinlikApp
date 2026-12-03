@@ -18,8 +18,14 @@ namespace etkinlikApp
             InitializeComponent();
 
             cmbKategori.DataSource = Enum.GetValues(typeof(Models.Kategori));
-            cmbİlce.DataSource = new List<string> { "Konak", "Karşıyaka", "Bornova", "Alsancak", "Buca", "Bayraklı", "Çankaya", "Bostanlı", "Şişli" };
-            GridiGuzellestir();
+            // İlçeler mevcut etkinliklerden gelir; listede olmayan yeni bir ilçe de yazılabilir.
+            // (Sabit liste kullanılınca listede olmayan ilçeli bir etkinlik güncellenirken ilçesi yanlışlıkla değişiyordu.)
+            cmbİlce.DropDownStyle = ComboBoxStyle.DropDown;
+            Tema.Uygula(this); // tablo stili de buradan gelir
+            Tema.TehlikeButon(btnSil);
+            Tema.IkincilButon(btnTemizle);
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Etkinlik Düzenle";
         }
        
 
@@ -70,21 +76,15 @@ namespace etkinlikApp
 
         private void dgvEtkinlikler_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            var ev = dgvEtkinlikler.CurrentRow?.DataBoundItem as Models.Etkinlik;
-            if (ev == null) return;
-
-            _seciliId = ev.Id;
-            txtbaslik.Text = ev.Ad;
-            txtmekan.Text = ev.Mekan;
-            txtAçıklama.Text = ev.Aciklama;
-            numFiyat.Value = ev.Fiyat;
-            dtpTarih.Value = ev.Tarih;
-            cmbKategori.SelectedItem = ev.Kategori;
-            cmbİlce.SelectedItem = ev.Ilce;
-
+            SeciliEtkinligiFormaYukle();
         }
         private void dgvEtkinlikler_SelectionChanged(object sender, EventArgs e)
         {
+            SeciliEtkinligiFormaYukle();
+        }
+
+        private void SeciliEtkinligiFormaYukle()
+        {
             var ev = dgvEtkinlikler.CurrentRow?.DataBoundItem as Models.Etkinlik;
             if (ev == null) return;
 
@@ -92,49 +92,28 @@ namespace etkinlikApp
             txtbaslik.Text = ev.Ad;
             txtmekan.Text = ev.Mekan;
             txtAçıklama.Text = ev.Aciklama;
-            numFiyat.Value = ev.Fiyat;
+            numFiyat.Value = Math.Min(Math.Max(ev.Fiyat, numFiyat.Minimum), numFiyat.Maximum);
             dtpTarih.Value = ev.Tarih;
             cmbKategori.SelectedItem = ev.Kategori;
-            cmbİlce.SelectedItem = ev.Ilce;
+            cmbİlce.Text = ev.Ilce; // listede olmasa bile etkinliğin kendi ilçesi görünür
         }
-        private void GridiGuzellestir()
+
+        private void IlceleriYenile()
         {
-            var g = dgvEtkinlikler;
-
-            g.BorderStyle = BorderStyle.None;
-            g.BackgroundColor = Color.White;
-            g.EnableHeadersVisualStyles = false;       // başlık renklerinin çalışması için şart
-            g.RowHeadersVisible = false;               // soldaki boş sütunu kaldırır
-            g.AllowUserToResizeRows = false;
-            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;   // sadece yatay çizgiler
-            g.GridColor = Color.Gainsboro;
-
-            // Başlık satırı
-            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            g.ColumnHeadersHeight = 50;
-            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(44, 62, 80);
-            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            g.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
-            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(44, 62, 80);
-
-            // Satırlar
-            g.RowTemplate.Height = 45;
-            g.DefaultCellStyle.Font = new Font("Segoe UI", 9);
-            g.DefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
-            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(52, 152, 219);
-            g.DefaultCellStyle.SelectionForeColor = Color.White;
-            g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 250);   // zebra çizgisi
-
-            // Sütunlar tabloyu doldursun
-            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;   // her sütun içeriğine göre genişler
+            cmbİlce.DataSource = EtkinlikDeposu.Etkinlikler
+                .Select(x => x.Ilce)
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .Distinct()
+                .OrderBy(x => x)
+                .ToList();
         }
         private void ListeyiYenile()
         {
+            IlceleriYenile(); // yeni eklenen ilçe de listeye girsin
             dgvEtkinlikler.DataSource = null;
             dgvEtkinlikler.DataSource = EtkinlikDeposu.Hepsi();
-            dgvEtkinlikler.Columns["Id"].Visible = false;
-            dgvEtkinlikler.Columns["Ad"].HeaderText = "Başlık";
-            dgvEtkinlikler.Columns["Ilce"].HeaderText = "İlçe";
+            Tema.EtkinlikSutunlari(dgvEtkinlikler);
+            dgvEtkinlikler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells; // her sütun içeriğine göre genişler
         }
 
         private void FormuTemizle()
@@ -144,7 +123,8 @@ namespace etkinlikApp
             numFiyat.Value = 0;
             dtpTarih.Value = DateTime.Now;
             cmbKategori.SelectedIndex = 0;
-            cmbİlce.SelectedIndex = 0;
+            cmbİlce.SelectedIndex = -1;
+            cmbİlce.Text = "";
             dgvEtkinlikler.ClearSelection();
         }
 
@@ -160,12 +140,17 @@ namespace etkinlikApp
                 MessageBox.Show("Mekan boş olamaz.");
                 return null;
             }
+            if (string.IsNullOrWhiteSpace(cmbİlce.Text))
+            {
+                MessageBox.Show("İlçe boş olamaz.");
+                return null;
+            }
             return new Models.Etkinlik
             {
                 Id = _seciliId,
-                Ad = txtbaslik.Text,
+                Ad = txtbaslik.Text.Trim(),
                 Kategori = (Models.Kategori)cmbKategori.SelectedItem,
-                Ilce = cmbİlce.SelectedItem.ToString(),
+                Ilce = cmbİlce.Text.Trim(),
                 Fiyat = numFiyat.Value,
                 Tarih = dtpTarih.Value,
                 Mekan = txtmekan.Text,

@@ -15,11 +15,13 @@ namespace etkinlikApp
         public EtkinlikListesiForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Etkinlikler";
         }
         private void EtkinlikListesiForm_Load(object sender, EventArgs e)
         {
             btnEtkinlikDuzenle.Visible = Oturum.AdminMi;
-            dgvEtkinlikler.DataSource = EtkinlikDeposu.Hepsi();
             ListeyiYenile();
         }
 
@@ -43,6 +45,7 @@ namespace etkinlikApp
         {
             dgvEtkinlikler.DataSource = null;
             dgvEtkinlikler.DataSource = EtkinlikDeposu.Hepsi();
+            Tema.EtkinlikSutunlari(dgvEtkinlikler);
         }
     }
 }

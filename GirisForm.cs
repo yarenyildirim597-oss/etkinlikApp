@@ -15,6 +15,12 @@ namespace etkinlikApp
         public GirisForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            Tema.IkincilButon(btnKayıt);
+            Tema.IkincilButon(btnMisafir);
+            AcceptButton = btnGiris;               // Enter ile giriş
+            lblSifre.Text = "Şifre";
+            Text = "Etkinlik Uygulaması - Giriş";
         }
 
         private void btnGiris_Click(object sender, EventArgs e)
@@ -71,9 +77,18 @@ namespace etkinlikApp
 
         private void btnKayıt_Click(object sender, EventArgs e)
         {
-            KayitForm kayitForm = new KayitForm();
-            kayitForm.ShowDialog(); // Kayıt formunu modal olarak aç
+            using (KayitForm kayitForm = new KayitForm())
+            {
+                kayitForm.ShowDialog(); // Kayıt formunu modal olarak aç
 
+                // Kayıt başarılıysa kullanıcı adı hazır gelsin, sadece şifre yazılsın.
+                if (!string.IsNullOrEmpty(kayitForm.KayitOlanKullaniciAdi))
+                {
+                    txtKullaniciAdi.Text = kayitForm.KayitOlanKullaniciAdi;
+                    txtSifre.Clear();
+                    txtSifre.Focus();
+                }
+            }
         }
 
         

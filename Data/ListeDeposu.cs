@@ -15,19 +15,20 @@ namespace etkinlikApp.Data
 
         public static void ListeKayitlariniYukle()
         {
-            if (File.Exists(DosyaYolu))
-            {
-                string json = File.ReadAllText(DosyaYolu);
-                ListeKayitlari = JsonSerializer.Deserialize<List<Models.ListeKaydi>>(json) ?? new List<Models.ListeKaydi>();
-                
-            }
+            ListeKayitlari = JsonDosya.Oku(DosyaYolu, () => new List<Models.ListeKaydi>());
         }
 
         public static void ListeKayitlariniKaydet()
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(DosyaYolu)!); // Klasör yoksa oluştur (ilk çalıştırmada yok)
-            string json = JsonSerializer.Serialize(ListeKayitlari);
-            File.WriteAllText(DosyaYolu, json);
+            JsonDosya.Yaz(DosyaYolu, ListeKayitlari);
+        }
+
+        // Etkinlik silinince çağrılır: o etkinliği listesine eklemiş herkesin kaydı silinir.
+        public static void EtkinligeAitKayitlariSil(int etkinlikId)
+        {
+            ListeKayitlariniYukle(); // dosyadaki en güncel hali üzerinde çalış
+            if (ListeKayitlari.RemoveAll(k => k.EtkinlikId == etkinlikId) > 0)
+                ListeKayitlariniKaydet();
         }
 
         public static void ListeKaydiEkle(Models.ListeKaydi kayit)

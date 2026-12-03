@@ -8,15 +8,11 @@ using System.Windows.Forms;
 using System.Linq;
 using etkinlikApp.Data;
 using etkinlikApp.Models;
-using System.Drawing;
-using System.IO;
 
 namespace etkinlikApp
 {
     public partial class AnaForm : Form
     {
-        private Etkinlik seciliEtkinlik;
-
         // Form "Çıkış Yap" ile mi kapandı, yoksa ✕ ile mi? GirisForm buna bakarak
         // giriş ekranına döner ya da uygulamayı kapatır.
         public bool CikisYapildi { get; private set; }
@@ -28,13 +24,19 @@ namespace etkinlikApp
             btnFiltrele.Click += btnFiltrele_Click;
             btnTemizle.Click += btnTemizle_Click;
 
+            // Görünüm: ortak renkler ve buton stilleri Tema sınıfından gelir
+            Tema.Uygula(this);
+            Tema.IkincilButon(btnTemizle);
+            Tema.IkincilButon(btnCikis);
+
+            this.WindowState = FormWindowState.Maximized;   // sunumda tam ekran açılsın
+            pnlAlt.Dock = DockStyle.Bottom;                  // alt butonlar her zaman en altta dursun
+            label1.Left = pictureBox1.Right + 10;            // "Etkinlikler" yazısı logonun üstüne binmesin
         }
-
-
-
 
         private void AnaForm_Load(object sender, EventArgs e)
         {
+            ListeDeposu.ListeKayitlariniYukle(); // kartlar "Listende" bilgisini gösterebilsin diye en başta
             ArayuzuGuncelle();
             this.Text = "Etkinlik Uygulaması - Hoşgeldiniz " + (Oturum.GirisYapanKullanıcı != null ? Oturum.GirisYapanKullanıcı.KullaniciAdi : "Misafir");
 
@@ -45,23 +47,40 @@ namespace etkinlikApp
             cmbKategori.SelectedIndex = 0;
 
             // İlçe listesi
-            cmbIlce.Items.Add("Tümü");
-            var ilceler = EtkinlikDeposu.Etkinlikler.Select(x => x.Ilce).Distinct().OrderBy(x => x);
-            foreach (string ilce in ilceler)
-                cmbIlce.Items.Add(ilce);
-            cmbIlce.SelectedIndex = 0;
+            IlceleriDoldur();
 
             // Tarih aralığı
             dtpBaslangic.Value = DateTime.Today.AddYears(-1);
             dtpBitis.Value = DateTime.Today.AddYears(1);
 
-
             Filtrele();
-            ListeDeposu.ListeKayitlariniYukle();
+        }
+
+        // İlçeler etkinliklerden gelir. Admin yeni ilçeli bir etkinlik eklerse tekrar çağrılır.
+        private void IlceleriDoldur()
+        {
+            cmbIlce.Items.Clear();
+            cmbIlce.Items.Add("Tümü");
+            var ilceler = EtkinlikDeposu.Etkinlikler.Select(x => x.Ilce).Distinct().OrderBy(x => x);
+            foreach (string ilce in ilceler)
+                cmbIlce.Items.Add(ilce);
+            cmbIlce.SelectedIndex = 0;
         }
 
         private void Filtrele()//filtreleme işlemi
         {
+            // Hatalı aralık kontrolü
+            if (nudMaxFiyat.Value > 0 && nudMinFiyat.Value > nudMaxFiyat.Value)
+            {
+                MessageBox.Show("Min fiyat, max fiyattan büyük olamaz.");
+                return;
+            }
+            if (dtpBaslangic.Value.Date > dtpBitis.Value.Date)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden sonra olamaz.");
+                return;
+            }
+
             var sonuc = EtkinlikDeposu.Etkinlikler.AsEnumerable();
 
             if (cmbKategori.SelectedIndex > 0)
@@ -86,8 +105,7 @@ namespace etkinlikApp
             DateTime bit = dtpBitis.Value.Date;
             sonuc = sonuc.Where(x => x.Tarih.Date >= bas && x.Tarih.Date <= bit);//tarih filtreleme
 
-            KartlarıGöster(sonuc.ToList());//sonuçları kart olarak gösterme
-
+            KartlarıGöster(sonuc.OrderBy(x => x.Tarih).ToList());//sonuçları tarihe göre sıralı kart olarak gösterme
         }
 
         private void btnFiltrele_Click(object sender, EventArgs e)
@@ -110,12 +128,22 @@ namespace etkinlikApp
         {
             flpEtkinlikler.Controls.Clear();
 
+            // Filtreye uyan etkinlik yoksa boş ekran yerine bilgi yazısı göster
+            if (liste.Count == 0)
+            {
+                Label lblBos = new Label();
+                lblBos.Text = "Bu filtrelere uygun etkinlik bulunamadı.";
+                lblBos.Font = new Font("Segoe UI", 11);
+                lblBos.ForeColor = Color.Gray;
+                lblBos.AutoSize = true;
+                flpEtkinlikler.Controls.Add(lblBos);
+            }
+
             foreach (Etkinlik etkinlik in liste)
             {
                 Panel kart = KartOluştur(etkinlik);
                 flpEtkinlikler.Controls.Add(kart);
             }
-
         }
 
         private Panel KartOluştur(Etkinlik etkinlik)
@@ -123,23 +151,57 @@ namespace etkinlikApp
             // Kart panelini oluştur
             Panel kart = new Panel();
             kart.BorderStyle = BorderStyle.FixedSingle;
+            kart.BackColor = Color.White;
             kart.Width = 380;
-            kart.Height = 300;
+            kart.Height = 290;
+            kart.Margin = new Padding(10);
 
-            // Kartın resmini oluştur
-            /*PictureBox pbResim = new PictureBox();
-            pbResim.Location = new Point(10, 10);
-            pbResim.Size = new Size(180, 120);
-            pbResim.SizeMode = PictureBoxSizeMode.StretchImage;
-            string resimYolu = Path.Combine(Application.StartupPath, "Images", etkinlik.Kategori + ".png");
-            pbResim.Image = Image.FromFile(resimYolu);*/
+            // Kartın üstünde kategori renginde ince bir şerit
+            Panel serit = new Panel();
+            serit.BackColor = Tema.KategoriRengi(etkinlik.Kategori);
+            serit.Location = new Point(0, 0);
+            serit.Size = new Size(380, 8);
 
             // Kartın içeriğini oluştur
+            Label lblKategori = new Label();
+            lblKategori.Text = etkinlik.Kategori.ToString();
+            lblKategori.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+            lblKategori.ForeColor = Tema.KategoriRengi(etkinlik.Kategori);
+            lblKategori.Location = new Point(10, 18);
+            lblKategori.AutoSize = true;
+
             Label lblAd = new Label();
             lblAd.Text = etkinlik.Ad;
-            lblAd.Font = new Font("Arial", 12, FontStyle.Bold);
-            lblAd.Location = new Point(10, 40);
+            lblAd.Font = new Font("Segoe UI", 12, FontStyle.Bold);
+            lblAd.Location = new Point(10, 42);
             lblAd.AutoSize = true;
+
+            Label lblTarih = new Label();
+            lblTarih.Text = etkinlik.Tarih.ToString("dd.MM.yyyy");
+            if (etkinlik.Tarih.Date < DateTime.Today)
+                lblTarih.Text += "  (sona erdi)";  // geçmiş etkinlik
+            lblTarih.ForeColor = Color.Gray;
+            lblTarih.Location = new Point(10, 78);
+            lblTarih.AutoSize = true;
+
+            Label lblMekan = new Label();
+            lblMekan.Text = etkinlik.Mekan + " - " + etkinlik.Ilce;
+            lblMekan.ForeColor = Color.Gray;
+            lblMekan.Location = new Point(10, 102);
+            lblMekan.AutoSize = true;
+
+            Label lblAciklama = new Label();
+            lblAciklama.Text = etkinlik.Aciklama;
+            lblAciklama.Location = new Point(10, 130);
+            lblAciklama.MaximumSize = new Size(360, 45);   // en fazla 2 satır
+            lblAciklama.AutoSize = true;
+
+            Label lblFiyat = new Label();
+            lblFiyat.Text = etkinlik.Fiyat.ToString("C");
+            lblFiyat.Font = new Font("Segoe UI", 12, FontStyle.Bold);
+            lblFiyat.ForeColor = Tema.Ana;
+            lblFiyat.Location = new Point(10, 185);
+            lblFiyat.AutoSize = true;
 
             // Ortalama puan (Değerlendirmelerim bölümünden gelir)
             double? ortalamaPuan = DegerlendirmeDeposu.OrtalamaPuan(etkinlik.Id);
@@ -149,36 +211,18 @@ namespace etkinlikApp
                 ? "Henüz değerlendirilmedi"
                 : $"★ {ortalamaPuan:0.0}  ({degerlendirmeSayisi} değerlendirme)";
             lblPuan.ForeColor = ortalamaPuan == null ? Color.Gray : Color.Goldenrod;
-            lblPuan.Location = new Point(10, 8);
+            lblPuan.Location = new Point(200, 190);
             lblPuan.AutoSize = true;
 
-            Label lblKategori = new Label();
-            lblKategori.Text = etkinlik.Kategori.ToString();
-            lblKategori.Location = new Point(10, 80);
-            lblKategori.AutoSize = true;
-            Label lblTarih = new Label();
-            lblTarih.Text = etkinlik.Tarih.ToString("dd.MM.yyyy");
-            lblTarih.Location = new Point(10, 120);
-            lblTarih.AutoSize = true;
-            Label lblMekan = new Label();
-            lblMekan.Text = etkinlik.Mekan;
-            lblMekan.Location = new Point(10, 160);
-            lblMekan.AutoSize = true;
-            Label lblFiyat = new Label();
-            lblFiyat.Text = etkinlik.Fiyat.ToString("C");
-            lblFiyat.Location = new Point(10, 200);
-            lblFiyat.AutoSize = true;
-
-            Label lblAciklama = new Label();
-            lblAciklama.Text = etkinlik.Aciklama;
-            lblAciklama.Location = new Point(10, 160);
-            lblAciklama.MaximumSize = new Size(360, 60);
-            lblAciklama.AutoSize = true;
-
             Button btnListemeEkle = new Button();
-            btnListemeEkle.Text = "Listeme Ekle";
-            btnListemeEkle.Location = new Point(10, 240);
-            btnListemeEkle.AutoSize = true;
+            btnListemeEkle.Location = new Point(10, 230);
+            btnListemeEkle.Size = new Size(358, 40);
+            Tema.AnaButon(btnListemeEkle);
+
+            // Etkinlik zaten listedeyse buton bunu gösterir
+            bool listedeMi = Oturum.GirisYapanKullanıcı != null &&
+                             ListeDeposu.ListeKaydiVarMi(Oturum.GirisYapanKullanıcı.Id, etkinlik.Id);
+            btnListemeEkle.Text = listedeMi ? "✓ Listende" : "Listeme Ekle";
 
             btnListemeEkle.Click += (s, e) => //butonun click eventi için lambda ifadesi kullanıldı
             {
@@ -199,23 +243,28 @@ namespace etkinlikApp
                         KullaniciId = Oturum.GirisYapanKullanıcı.Id,
                         EtkinlikId = etkinlik.Id
                     });
+                    btnListemeEkle.Text = "✓ Listende";
                     MessageBox.Show("Etkinlik listenize eklendi.");
                 }
             };
 
-
-            kart.Controls.Add(lblAd);
-            kart.Controls.Add(lblPuan);
-            kart.Controls.Add(lblTarih);
-            kart.Controls.Add(lblFiyat);
-            kart.Controls.Add(lblMekan);
-            //kart.Controls.Add(pbResim);
-            kart.Controls.Add(lblAciklama);
-            kart.Controls.Add(btnListemeEkle);
+            kart.Controls.Add(serit);
             kart.Controls.Add(lblKategori);
+            kart.Controls.Add(lblAd);
+            kart.Controls.Add(lblTarih);
+            kart.Controls.Add(lblMekan);
+            kart.Controls.Add(lblAciklama);
+            kart.Controls.Add(lblFiyat);
+            kart.Controls.Add(lblPuan);
             kart.Controls.Add(btnListemeEkle);
+
+            // Konumlar %100 ekrana göre yazıldı. Ekran %150 / %200 ölçekliyse kartı da o oranda büyüt,
+            // yoksa yazılar büyür ama konumlar küçük kalır ve yazılar üst üste biner.
+            float oran = DeviceDpi / 96f;
+            kart.Scale(new SizeF(oran, oran));
             return kart;
         }
+
         private void btnProfilim_Click(object sender, EventArgs e)
         {
             if (Oturum.GirisYapanKullanıcı == null)
@@ -243,8 +292,11 @@ namespace etkinlikApp
             {
                 f.ShowDialog();
             }
-            KartlarıGöster(EtkinlikDeposu.Hepsi());// Yönetici formunda yapılan değişikliklerden sonra kartları güncellemek için
+            // Yönetici formunda yapılan değişikliklerden sonra ilçeleri ve kartları güncelle
+            IlceleriDoldur();
+            Filtrele();
         }
+
         private void ArayuzuGuncelle()
         {
             btnYönetici.Visible = Oturum.AdminMi;
@@ -260,6 +312,7 @@ namespace etkinlikApp
             }
             ListemForm listemForm = new ListemForm();
             listemForm.ShowDialog();
+            Filtrele(); // listeden çıkarılan etkinliğin butonu tekrar "Listeme Ekle" olsun
         }
 
         private void btnDegerlendirmelerim_Click(object sender, EventArgs e)
@@ -275,34 +328,5 @@ namespace etkinlikApp
             }
             Filtrele(); // kartlardaki ortalama puanlar güncellensin
         }
-
-        private void btnEtkinlikler_Click(object sender, EventArgs e)
-        {
-            if (!Oturum.AdminMi)
-            {
-                MessageBox.Show("Bu işlem için admin yetkisi gerekli.", "Yetkisiz",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            EtkinlikListesiForm frm = new EtkinlikListesiForm();
-            frm.Show();
-        }
-        private void btnDuzenle_Click(object sender, EventArgs e)
-        {
-
-            if (!Oturum.AdminMi)
-            {
-                MessageBox.Show("Bu işlem için admin yetkisi gerekli.", "Yetkisiz",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            EtkinlikDüzenlemeForm frm = new EtkinlikDüzenlemeForm();
-            frm.Show();
-        }
     }
 }
-
-
-
-        

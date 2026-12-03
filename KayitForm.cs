@@ -17,6 +17,12 @@ namespace etkinlikApp
         public KayitForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            AcceptButton = btnKayıt;
+            lblSifre.Text = "Şifre";
+            lblSifreTekrar.Text = "Şifre Tekrarı";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Kayıt Ol";
         }
 
         private void btnKayıt_Click(object sender, EventArgs e)
@@ -24,6 +30,16 @@ namespace etkinlikApp
             string ad = txtKullaniciAdi.Text.Trim();
             string sifre = txtSifre.Text;
             string sifreTekrar = txtSifreTekrar.Text;
+            if (ad.Length < 3)
+            {
+                lblHata.Text = "Kullanıcı adı en az 3 karakter olmalı.";
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(sifre) || sifre.Length < 4)
+            {
+                lblHata.Text = "Şifre en az 4 karakter olmalı.";
+                return;
+            }
             if (sifre != sifreTekrar)
             {
                 lblHata.Text = "Şifreler eşleşmiyor. Lütfen tekrar deneyin.";
@@ -47,8 +63,10 @@ namespace etkinlikApp
             };
             KullaniciDeposu.Kullanicilar.Add(kullanici);
             KullaniciDeposu.Kaydet(); // Kullanıcıyı kaydet
-            lblHata.Text = "Kayıt başarılı! Giriş yapabilirsiniz.";
-            KayitOlanKullaniciAdi = ad; // Kayıt olan kullanıcı adını sakla
+            KayitOlanKullaniciAdi = ad; // Giriş ekranı bunu kullanıcı adı kutusuna yazar
+            // Form hemen kapandığı için etikete yazılan mesaj görünmüyordu; mesaj kutusuyla gösterilir.
+            MessageBox.Show("Kayıt başarılı! Giriş yapabilirsiniz.", "Kayıt",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.Close(); // Kayıt formunu kapat
         }
 

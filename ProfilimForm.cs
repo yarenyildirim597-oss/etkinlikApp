@@ -15,6 +15,22 @@ namespace etkinlikApp
         public ProfilimForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            Tema.IkincilButon(btnKapat);
+            Tema.TehlikeButon(btnDegerlendirmeSil);
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Profilim";
+            lblKullaniciAdi.Font = new Font(Tema.YaziTipi, 14f, FontStyle.Bold);
+            lblKullaniciAdi.ForeColor = Tema.AnaKoyu;
+            lblRol.ForeColor = Tema.SolukYazi;
+            // İsim ve rol yazısı soldan kırpılıyordu: etiketler yazıya göre boyutlansın, sola hizalansın
+            foreach (Label l in new[] { lblKullaniciAdi, lblRol })
+            {
+                l.AutoSize = true;
+                l.TextAlign = ContentAlignment.MiddleLeft;
+                l.Left = pbProfilLogosu.Right + 16 * DeviceDpi / 96; // profil resminin kutusu yazının üstüne taşıyordu
+                l.BringToFront();
+            }
             this.Load += ProfilimForm_Load;
         }
         public void ProfilimForm_Load(object sender, EventArgs e)
@@ -39,10 +55,20 @@ namespace etkinlikApp
             lblListeSayisi.Text = kayitlar.Count.ToString();
             lblDegerlendirmeSayisi.Text = benimDegerlendirmelerim.Count.ToString();
 
-            dgvDegerlendirmelerim.DataSource = benimDegerlendirmelerim;
+            // Tabloda hangi etkinliğe ait olduğu da görünsün (eskiden sadece puan/yorum vardı).
+            dgvDegerlendirmelerim.DataSource = benimDegerlendirmelerim
+                .Select(d => new
+                {
+                    d.Id,
+                    Etkinlik = EtkinlikDeposu.Etkinlikler.FirstOrDefault(x => x.Id == d.EtkinlikId)?.Ad ?? "(silinmiş etkinlik)",
+                    Puan = d.Yildizlar,
+                    d.Yorum,
+                    d.Tarih
+                })
+                .ToList();
             dgvDegerlendirmelerim.Columns["Id"].Visible = false;
-            dgvDegerlendirmelerim.Columns["KullaniciId"].Visible = false;
-            dgvDegerlendirmelerim.Columns["EtkinlikId"].Visible = false;
+            dgvDegerlendirmelerim.Columns["Tarih"].DefaultCellStyle.Format = "dd.MM.yyyy";
+            dgvDegerlendirmelerim.Columns["Puan"].DefaultCellStyle.ForeColor = Tema.Yildiz;
             dgvDegerlendirmelerim.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 

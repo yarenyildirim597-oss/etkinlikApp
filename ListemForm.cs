@@ -15,6 +15,11 @@ namespace etkinlikApp
         public ListemForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            Tema.IkincilButon(btnTemizle);
+            Tema.TehlikeButon(BTNlİSTEDENcİKAR);
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Listem";
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -74,7 +79,8 @@ namespace etkinlikApp
             if (nudMaxFiyat.Value > 0)
                 sonuc = sonuc.Where(x => (decimal)x.Fiyat <= nudMaxFiyat.Value);
 
-            dgvListem.DataSource = sonuc.OrderBy(x => x.Id).ToList();
+            dgvListem.DataSource = sonuc.OrderBy(x => x.Tarih).ToList();
+            Tema.EtkinlikSutunlari(dgvListem);
         }
 
         private void btnFiltrele_Click(object sender, EventArgs e)

@@ -12,7 +12,8 @@ namespace etkinlikApp.Data
         public static bool GirisYapmışMı => GirisYapanKullanıcı != null;
         public static bool AdminMi
         {
-            get { return GirisYapanKullanıcı != null && GirisYapanKullanıcı.KullaniciAdi == "admin"; }
+            // Kullanıcı adına değil, kullanıcının AdminMi bilgisine bakılır.
+            get { return GirisYapanKullanıcı?.AdminMi == true; }
         }
 
     }

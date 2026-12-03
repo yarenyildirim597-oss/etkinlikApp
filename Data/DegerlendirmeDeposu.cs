@@ -23,18 +23,19 @@ namespace etkinlikApp.Data
 
         private static List<Degerlendirme> Yukle()
         {
-            if (!File.Exists(DosyaYolu))
-                return new List<Degerlendirme>();
-
-            string json = File.ReadAllText(DosyaYolu);
-            return JsonSerializer.Deserialize<List<Degerlendirme>>(json) ?? new List<Degerlendirme>();
+            return JsonDosya.Oku(DosyaYolu, () => new List<Degerlendirme>());
         }
 
         private static void DosyayaYaz()
         {
-            Directory.CreateDirectory(KlasorYolu); // Klasör yoksa oluştur (ilk çalıştırmada yok)
-            string json = JsonSerializer.Serialize(degerlendirmeler, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(DosyaYolu, json);
+            JsonDosya.Yaz(DosyaYolu, degerlendirmeler, new JsonSerializerOptions { WriteIndented = true });
+        }
+
+        // Etkinlik silinince çağrılır: o etkinliğe yapılmış bütün değerlendirmeler silinir.
+        public static void EtkinligeAitleriSil(int etkinlikId)
+        {
+            if (degerlendirmeler.RemoveAll(d => d.EtkinlikId == etkinlikId) > 0)
+                DosyayaYaz();
         }
 
         // "Katıldığı etkinlik" kuralı: etkinlik kullanıcının listesinde ve tarihi geçmiş olmalı.

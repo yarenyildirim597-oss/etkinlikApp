@@ -17,6 +17,7 @@ namespace etkinlikApp
         public DegerlendirmeForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);   // yıldız butonlarından önce: yıldızlar kendi stilini kullanır
             YildizlariOlustur();
         }
 

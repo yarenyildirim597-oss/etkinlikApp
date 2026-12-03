@@ -10,8 +10,12 @@ namespace etkinlikApp.Data
 {
     public static class EtkinlikDeposu
     {
-        private static readonly string DosyaYolu =
-            Path.Combine(AppContext.BaseDirectory, "etkinlikler.json");
+        // Etkinlikler de diğer veriler gibi AppData'da tutulur. Eskiden program klasörüne (bin) yazılıyordu;
+        // Rebuild/Clean yapınca ya da proje kopyalanınca admin'in eklediği etkinlikler kayboluyordu.
+        private static readonly string DosyaYolu = Path.Combine(JsonDosya.KlasorYolu, "etkinlikler.json");
+
+        // İlk çalıştırmada başlangıç verisi olarak program klasöründeki Etkinlikler.json kullanılır.
+        private static readonly string BaslangicDosyasi = Path.Combine(AppContext.BaseDirectory, "Etkinlikler.json");
 
         private static readonly JsonSerializerOptions Ayarlar = new JsonSerializerOptions
         {
@@ -23,18 +27,13 @@ namespace etkinlikApp.Data
 
         private static List<Models.Etkinlik> Yukle()
         {
-            if (!File.Exists(DosyaYolu))
-                return new List<Models.Etkinlik>();
-
-            string json = File.ReadAllText(DosyaYolu);
-            return JsonSerializer.Deserialize<List<Models.Etkinlik>>(json, Ayarlar)
-                   ?? new List<Models.Etkinlik>();
+            string okunacak = File.Exists(DosyaYolu) ? DosyaYolu : BaslangicDosyasi;
+            return JsonDosya.Oku(okunacak, () => new List<Models.Etkinlik>(), Ayarlar);
         }
 
         private static void Kaydet()
         {
-            string json = JsonSerializer.Serialize(Etkinlikler, Ayarlar);
-            File.WriteAllText(DosyaYolu, json);
+            JsonDosya.Yaz(DosyaYolu, Etkinlikler, Ayarlar);
         }
 
         public static List<Models.Etkinlik> Hepsi()
@@ -63,11 +62,14 @@ namespace etkinlikApp.Data
             Kaydet();
         }
 
+        // Etkinlik silinince ona bağlı liste kayıtları ve değerlendirmeler de silinir.
+        // Yoksa aynı Id ile eklenen yeni bir etkinlik eskisinin yorumlarını ve liste kayıtlarını devralıyordu.
         public static void Sil(int id)
         {
             Etkinlikler.RemoveAll(x => x.Id == id);
             Kaydet();
+            ListeDeposu.EtkinligeAitKayitlariSil(id);
+            DegerlendirmeDeposu.EtkinligeAitleriSil(id);
         }
     }
 }
-

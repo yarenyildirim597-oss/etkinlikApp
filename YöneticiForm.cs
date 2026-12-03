@@ -11,6 +11,8 @@ namespace etkinlikApp
         public YöneticiForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            StartPosition = FormStartPosition.CenterParent;
         }
 
         private void YöneticiForm_Load(object sender, EventArgs e)
@@ -25,12 +27,13 @@ namespace etkinlikApp
 
         private void btnEtkinlikler_Click(object sender, EventArgs e)
         {
-            new EtkinlikListesiForm().Show();
+            // ShowDialog: pencere kapanmadan geri dönülmez, böylece ana sayfa kartları değişikliklerden sonra yenilenir.
+            using (var f = new EtkinlikListesiForm()) f.ShowDialog(this);
         }
 
         private void btnKullanicilar_Click(object sender, EventArgs e)
         {
-            new KullanicilarForm().Show();
+            using (var f = new KullanicilarForm()) f.ShowDialog(this);
         }
     }
 }

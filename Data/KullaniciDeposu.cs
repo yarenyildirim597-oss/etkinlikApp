@@ -16,27 +16,18 @@ namespace etkinlikApp.Data
 
         private static List<Kullanici> Yukle()
         {
-            if (File.Exists(DosyaYolu))
+            // Dosya yoksa ya da bozuksa varsayılan kullanıcılarla başlanır (admin her zaman giriş yapabilsin).
+            return JsonDosya.Oku(DosyaYolu, () => new List<Kullanici>
             {
-                string json = File.ReadAllText(DosyaYolu);
-                return JsonSerializer.Deserialize<List<Kullanici>>(json) ?? new List<Kullanici>();
-            }
-            else
-            {
-                return new List<Kullanici>
-                {
                 new Kullanici { Id = 1, KullaniciAdi = "admin", Sifre = "1234", AdminMi = true },
                 new Kullanici { Id = 2, KullaniciAdi = "ayse", Sifre = "1111", AdminMi = false },
                 new Kullanici { Id = 3, KullaniciAdi = "mehmet", Sifre = "2222", AdminMi = false }
-                };
-            }
+            });
         }
 
         public static void Kaydet()
         {
-            Directory.CreateDirectory(KlasorYolu);// Klasör yoksa oluştur
-            string json = JsonSerializer.Serialize(Kullanicilar, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(DosyaYolu, json);
+            JsonDosya.Yaz(DosyaYolu, Kullanicilar, new JsonSerializerOptions { WriteIndented = true });
         }
 
     }
