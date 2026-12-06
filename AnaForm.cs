@@ -34,6 +34,18 @@ namespace etkinlikApp
             label1.Left = pictureBox1.Right + 10;            // "Etkinlikler" yazısı logonun üstüne binmesin
         }
 
+        // Titremeyi önler: Windows formu ve içindeki tüm kontrolleri önce arka planda çizip
+        // ekrana tek seferde basar (çift tamponlama). Filtrele/Temizle'de kartlar artık titremez.
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
+                return cp;
+            }
+        }
+
         private void AnaForm_Load(object sender, EventArgs e)
         {
             ListeDeposu.ListeKayitlariniYukle(); // kartlar "Listende" bilgisini gösterebilsin diye en başta
@@ -126,7 +138,10 @@ namespace etkinlikApp
 
         private void KartlarıGöster(List<Etkinlik> liste)
         {
-            flpEtkinlikler.Controls.Clear();
+            // 1) Yeni kartları önce bellekte hazırla (ekranda henüz görünmezler)
+            List<Control> yeniKartlar = new List<Control>();
+            foreach (Etkinlik etkinlik in liste)
+                yeniKartlar.Add(KartOluştur(etkinlik));
 
             // Filtreye uyan etkinlik yoksa boş ekran yerine bilgi yazısı göster
             if (liste.Count == 0)
@@ -136,14 +151,20 @@ namespace etkinlikApp
                 lblBos.Font = new Font("Segoe UI", 11);
                 lblBos.ForeColor = Color.Gray;
                 lblBos.AutoSize = true;
-                flpEtkinlikler.Controls.Add(lblBos);
+                yeniKartlar.Add(lblBos);
             }
 
-            foreach (Etkinlik etkinlik in liste)
-            {
-                Panel kart = KartOluştur(etkinlik);
-                flpEtkinlikler.Controls.Add(kart);
-            }
+            // 2) Titremeyi önlemek için: panel, işlem bitene kadar yerleşimi yeniden hesaplamasın.
+            //    Eskiden her kart eklenince panel baştan diziliyordu, kartlar tek tek zıplıyordu.
+            List<Control> eskiKartlar = flpEtkinlikler.Controls.Cast<Control>().ToList();
+            flpEtkinlikler.SuspendLayout();
+            flpEtkinlikler.Controls.Clear();
+            flpEtkinlikler.Controls.AddRange(yeniKartlar.ToArray()); // hepsini tek seferde ekle
+            flpEtkinlikler.ResumeLayout();
+
+            // 3) Eski kartları bellekten temizle
+            foreach (Control eski in eskiKartlar)
+                eski.Dispose();
         }
 
         private Panel KartOluştur(Etkinlik etkinlik)

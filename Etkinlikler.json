@@ -1,82 +1,400 @@
-[
-  {
-    "Id": 1,
-    "Ad": "Perma Konseri",
-    "Kategori": "Konser",
-    "Ilce": "Bostanlı",
-    "Fiyat": 980.00,
-    "Tarih": "2027-01-06T00:00:00",
-    "Mekan": "Bostanlı Fuat Taşer Tiyatrosu",
-    "Aciklama": "PERMAVERSE turnesi başlıyor!!!"
-  },
-  {
-    "Id": 2,
-    "Ad": "Çok Güzel Hareketler 2",
-    "Kategori": "Tiyatro",
-    "Ilce": "Bostanlı",
-    "Fiyat": 100.00,
-    "Tarih": "2026-11-18T00:00:00",
-    "Mekan": "Bostanlı Fuat Taşer Tiyatrosu",
-    "Aciklama": "BKM Mutfak'ın 20 kişiden oluşan ekibi, atölyeden yeni çıkan skeçleri ile şehrinizde, sizlerle."
-  },
-  {
-    "Id": 3,
-    "Ad": "Sinema Gösterimi",
-    "Kategori": "Sinema",
-    "Ilce": "Şişli",
-    "Fiyat": 50.00,
-    "Tarih": "2026-12-05T00:00:00",
-    "Mekan": "Cevahir Sineması",
-    "Aciklama": "Sinema Gösterimi"
-  },
-  {
-    "Id": 4,
-    "Ad": "Sanat Sergisi",
-    "Kategori": "Sergi",
-    "Ilce": "Beyoğlu",
-    "Fiyat": 30.00,
-    "Tarih": "2026-11-20T00:00:00",
-    "Mekan": "Pera Müzesi",
-    "Aciklama": "Sanat Sergisi"
-  },
-  {
-    "Id": 5,
-    "Ad": "Opera Gösterisi",
-    "Kategori": "Opera",
-    "Ilce": "Fatih",
-    "Fiyat": 200.00,
-    "Tarih": "2027-01-15T00:00:00",
-    "Mekan": "Süreyya Operası",
-    "Aciklama": "Opera Gösterisi"
-  },
-  {
-    "Id": 6,
-    "Ad": "Bale Performansı",
-    "Kategori": "Bale",
-    "Ilce": "Kadıköy",
-    "Fiyat": 180.00,
-    "Tarih": "2027-01-05T00:00:00",
-    "Mekan": "Kadıköy Halk Eğitim Merkezi",
-    "Aciklama": "Bale Performansı"
-  },
-  {
-    "Id": 7,
-    "Ad": "Stand-Up Gösterisi",
-    "Kategori": "StandUp",
-    "Ilce": "Beşiktaş",
-    "Fiyat": 80.00,
-    "Tarih": "2026-12-10T00:00:00",
-    "Mekan": "Beşiktaş Kültür Merkezi",
-    "Aciklama": "Stand-Up Gösterisi"
-  },
-  {
-    "Id": 8,
-    "Ad": "Müzik Festivali",
-    "Kategori": "Konser",
-    "Ilce": "Kadıköy",
-    "Fiyat": 150.00,
-    "Tarih": "2026-11-20T00:00:00",
-    "Mekan": "Kadıköy Kültür Merkezi",
-    "Aciklama": "Müzik Festivali"
-  }
-]
+[{
+    "Id":  1,
+    "Ad":  "Perma Konseri",
+    "Kategori":  "Konser",
+    "Ilce":  "Karşıyaka",
+    "Fiyat":  980.00,
+    "Tarih":  "2027-01-06T00:00:00",
+    "Mekan":  "Bostanlı Suat Taşer Tiyatrosu",
+    "Aciklama":  "PERMAVERSE turnesi başlıyor!!!"
+},
+{
+    "Id":  2,
+    "Ad":  "Çok Güzel Hareketler 2",
+    "Kategori":  "Tiyatro",
+    "Ilce":  "Karşıyaka",
+    "Fiyat":  100.00,
+    "Tarih":  "2026-11-18T00:00:00",
+    "Mekan":  "Bostanlı Suat Taşer Tiyatrosu",
+    "Aciklama":  "BKM Mutfak\u0027ın 20 kişiden oluşan ekibi, atölyeden yeni çıkan skeçleri ile şehrinizde, sizlerle."
+},
+{
+    "Id":  3,
+    "Ad":  "Yeniden Sinematek: Elhamra\u0027nın 100. Yılı",
+    "Kategori":  "Sinema",
+    "Ilce":  "Konak",
+    "Fiyat":  0,
+    "Tarih":  "2026-12-03T19:30:00",
+    "Mekan":  "Elhamra Sahnesi",
+    "Aciklama":  "1926\u0027da açılan tarihi Elhamra Sineması\u0027nın 100. yılına özel film gösterimi."
+},
+{
+    "Id":  4,
+    "Ad":  "Bargilya Resim Grubu Sergisi",
+    "Kategori":  "Sergi",
+    "Ilce":  "Konak",
+    "Fiyat":  0,
+    "Tarih":  "2026-11-30T18:00:00",
+    "Mekan":  "Ahmed Adnan Saygun Sanat Merkezi",
+    "Aciklama":  "10-30 Kasım arası ücretsiz gezilebilen resim sergisi."
+},
+{
+    "Id":  5,
+    "Ad":  "La Bohème",
+    "Kategori":  "Opera",
+    "Ilce":  "Bornova",
+    "Fiyat":  250,
+    "Tarih":  "2027-01-28T20:00:00",
+    "Mekan":  "Bornova Kültür Sanat Merkezi Necdet Aydın Sahnesi",
+    "Aciklama":  "Puccini\u0027nin La Bohème operası İzmir Devlet Opera ve Balesi sahnesinde."
+},
+{
+    "Id":  6,
+    "Ad":  "Fındıkkıran",
+    "Kategori":  "Bale",
+    "Ilce":  "Bornova",
+    "Fiyat":  125,
+    "Tarih":  "2027-01-09T20:00:00",
+    "Mekan":  "Bornova Kültür Sanat Merkezi Necdet Aydın Sahnesi",
+    "Aciklama":  "Çaykovski\u0027nin Fındıkkıran balesi İzmir Devlet Opera ve Balesi\u0027nden."
+},
+{
+    "Id":  7,
+    "Ad":  "Anlatanadam Stand Up",
+    "Kategori":  "StandUp",
+    "Ilce":  "Bornova",
+    "Fiyat":  450,
+    "Tarih":  "2026-12-16T21:00:00",
+    "Mekan":  "İzmir Performance Hall",
+    "Aciklama":  "Anlatanadam\u0027ın stand-up gösterisi."
+},
+{
+    "Id":  8,
+    "Ad":  "Karsu Konseri",
+    "Kategori":  "Konser",
+    "Ilce":  "Konak",
+    "Fiyat":  750,
+    "Tarih":  "2026-11-21T20:00:00",
+    "Mekan":  "Ahmed Adnan Saygun Sanat Merkezi",
+    "Aciklama":  "Karsu caz ve pop şarkılarıyla AASSM\u0027de."
+},
+{
+    "Id":  9,
+    "Ad":  "Rammstein Symphonic Experience",
+    "Kategori":  "Konser",
+    "Ilce":  "Konak",
+    "Fiyat":  600,
+    "Tarih":  "2026-12-01T20:00:00",
+    "Mekan":  "Ahmed Adnan Saygun Sanat Merkezi",
+    "Aciklama":  "Rammstein şarkıları senfonik düzenlemelerle sahnede."
+},
+{
+    "Id":  10,
+    "Ad":  "Giselle",
+    "Kategori":  "Bale",
+    "Ilce":  "Bornova",
+    "Fiyat":  250,
+    "Tarih":  "2026-12-03T20:00:00",
+    "Mekan":  "Bornova Kültür Sanat Merkezi Necdet Aydın Sahnesi",
+    "Aciklama":  "İzmir Devlet Opera ve Balesi\u0027nden romantik balenin klasiği."
+},
+{
+    "Id":  11,
+    "Ad":  "İzmir Devlet Senfoni Orkestrası Konseri",
+    "Kategori":  "Konser",
+    "Ilce":  "Konak",
+    "Fiyat":  150,
+    "Tarih":  "2026-12-04T20:00:00",
+    "Mekan":  "Ahmed Adnan Saygun Sanat Merkezi",
+    "Aciklama":  "Şef Orhan Şallıel yönetiminde, solist Petrit Çeku eşliğinde."
+},
+{
+    "Id":  12,
+    "Ad":  "Don Kişot",
+    "Kategori":  "Tiyatro",
+    "Ilce":  "Konak",
+    "Fiyat":  150,
+    "Tarih":  "2026-12-06T20:00:00",
+    "Mekan":  "İsmet İnönü Sanat Merkezi",
+    "Aciklama":  "İzmir Şehir Tiyatroları, İsmet İnönü Sahnesi."
+},
+{
+    "Id":  13,
+    "Ad":  "Soner Sarıkabadayı Konseri",
+    "Kategori":  "Konser",
+    "Ilce":  "Karşıyaka",
+    "Fiyat":  900,
+    "Tarih":  "2026-12-08T20:30:00",
+    "Mekan":  "Bostanlı Suat Taşer Tiyatrosu",
+    "Aciklama":  "Soner Sarıkabadayı sevilen şarkılarıyla Bostanlı\u0027da."
+},
+{
+    "Id":  14,
+    "Ad":  "Kardeş Türküler Konseri",
+    "Kategori":  "Konser",
+    "Ilce":  "Karşıyaka",
+    "Fiyat":  750,
+    "Tarih":  "2026-12-10T20:30:00",
+    "Mekan":  "Bostanlı Suat Taşer Tiyatrosu",
+    "Aciklama":  "Anadolu\u0027nun farklı dillerinden türküler."
+},
+{
+    "Id":  15,
+    "Ad":  "Tosca",
+    "Kategori":  "Opera",
+    "Ilce":  "Bornova",
+    "Fiyat":  250,
+    "Tarih":  "2026-12-10T20:00:00",
+    "Mekan":  "Bornova Kültür Sanat Merkezi Necdet Aydın Sahnesi",
+    "Aciklama":  "Puccini\u0027nin ünlü operası İZDOB sahnesinde."
+},
+{
+    "Id":  16,
+    "Ad":  "Hepimizin Öyküsü Aynı",
+    "Kategori":  "Tiyatro",
+    "Ilce":  "Konak",
+    "Fiyat":  150,
+    "Tarih":  "2026-12-17T20:00:00",
+    "Mekan":  "İsmet İnönü Sanat Merkezi",
+    "Aciklama":  "İzmir Şehir Tiyatroları, İsmet İnönü Sahnesi."
+},
+{
+    "Id":  17,
+    "Ad":  "Vivaldi Mevsimler",
+    "Kategori":  "Konser",
+    "Ilce":  "Bornova",
+    "Fiyat":  200,
+    "Tarih":  "2026-12-19T20:00:00",
+    "Mekan":  "Bornova Kültür Sanat Merkezi Necdet Aydın Sahnesi",
+    "Aciklama":  "Vivaldi\u0027nin Dört Mevsim\u0027i İZDOB orkestrasıyla."
+},
+{
+    "Id":  18,
+    "Ad":  "Gülden Karaböcek - Bir Ömürlük Nostalji",
+    "Kategori":  "Konser",
+    "Ilce":  "Karşıyaka",
+    "Fiyat":  850,
+    "Tarih":  "2026-12-22T20:00:00",
+    "Mekan":  "Bostanlı Suat Taşer Tiyatrosu",
+    "Aciklama":  "Gülden Karaböcek\u0027ten unutulmaz şarkılarla nostalji gecesi."
+},
+{
+    "Id":  19,
+    "Ad":  "Figaro\u0027nun Düğünü",
+    "Kategori":  "Opera",
+    "Ilce":  "Bornova",
+    "Fiyat":  250,
+    "Tarih":  "2026-12-24T20:00:00",
+    "Mekan":  "Bornova Kültür Sanat Merkezi Necdet Aydın Sahnesi",
+    "Aciklama":  "Mozart\u0027ın komik operası İZDOB sahnesinde."
+},
+{
+    "Id":  20,
+    "Ad":  "Yunus Yılmaz - Olay Yeri İnceleme",
+    "Kategori":  "StandUp",
+    "Ilce":  "Karşıyaka",
+    "Fiyat":  500,
+    "Tarih":  "2026-12-25T20:30:00",
+    "Mekan":  "Bostanlı Suat Taşer Tiyatrosu",
+    "Aciklama":  "Yunus Yılmaz\u0027ın stand-up gösterisi."
+},
+{
+    "Id":  21,
+    "Ad":  "Uluslararası Seramiğin Genç İzleri Sergisi",
+    "Kategori":  "Sergi",
+    "Ilce":  "Konak",
+    "Fiyat":  0,
+    "Tarih":  "2026-12-28T18:00:00",
+    "Mekan":  "Ahmed Adnan Saygun Sanat Merkezi Üst Kat Galeri",
+    "Aciklama":  "Seramik yarışması sergisi, 4-28 Aralık arası ücretsiz gezilebilir."
+},
+{
+    "Id":  22,
+    "Ad":  "İZDOB Yeni Yıl Konseri",
+    "Kategori":  "Konser",
+    "Ilce":  "Bornova",
+    "Fiyat":  250,
+    "Tarih":  "2026-12-29T20:00:00",
+    "Mekan":  "Bornova Kültür Sanat Merkezi Necdet Aydın Sahnesi",
+    "Aciklama":  "İzmir Devlet Opera ve Balesi\u0027nden yılbaşı konseri."
+},
+{
+    "Id":  23,
+    "Ad":  "Yüzeyin Ötesi Resim Sergisi",
+    "Kategori":  "Sergi",
+    "Ilce":  "Konak",
+    "Fiyat":  0,
+    "Tarih":  "2026-12-31T18:00:00",
+    "Mekan":  "Ahmed Adnan Saygun Sanat Merkezi Alt Kat Galeri",
+    "Aciklama":  "Beyond the Surface resim sergisi, 2-31 Aralık arası ücretsiz."
+},
+{
+    "Id":  24,
+    "Ad":  "Kültürpark Yeni Yıl Festivali",
+    "Kategori":  "Konser",
+    "Ilce":  "Konak",
+    "Fiyat":  0,
+    "Tarih":  "2026-12-31T17:30:00",
+    "Mekan":  "Kültürpark",
+    "Aciklama":  "4-31 Aralık arası her gün ücretsiz konserler."
+},
+{
+    "Id":  25,
+    "Ad":  "Arkas Spor - Gaziemir Belediyesi",
+    "Kategori":  "Spor",
+    "Ilce":  "Gaziemir",
+    "Fiyat":  100,
+    "Tarih":  "2026-12-05T19:00:00",
+    "Mekan":  "Vali Hüseyin Öğütcen Spor Salonu",
+    "Aciklama":  "Voleybol maçı."
+},
+{
+    "Id":  26,
+    "Ad":  "Karşıyaka - Eskişehirspor",
+    "Kategori":  "Spor",
+    "Ilce":  "Konak",
+    "Fiyat":  200,
+    "Tarih":  "2026-12-06T15:30:00",
+    "Mekan":  "Alsancak Mustafa Denizli Stadı",
+    "Aciklama":  "Karşıyaka futbol takımının iç saha maçı."
+},
+{
+    "Id":  27,
+    "Ad":  "Karşıyaka Basket - Manisa BB",
+    "Kategori":  "Spor",
+    "Ilce":  "Karşıyaka",
+    "Fiyat":  300,
+    "Tarih":  "2026-12-11T19:00:00",
+    "Mekan":  "Karşıyaka Arena",
+    "Aciklama":  "Basketbol Süper Ligi maçı."
+},
+{
+    "Id":  28,
+    "Ad":  "Göztepe - Konyaspor",
+    "Kategori":  "Spor",
+    "Ilce":  "Konak",
+    "Fiyat":  400,
+    "Tarih":  "2026-12-13T16:00:00",
+    "Mekan":  "Gürsel Aksel Stadyumu",
+    "Aciklama":  "Süper Lig futbol maçı."
+},
+{
+    "Id":  29,
+    "Ad":  "Göztepe - Aras Kargo (İzmir Derbisi)",
+    "Kategori":  "Spor",
+    "Ilce":  "Konak",
+    "Fiyat":  100,
+    "Tarih":  "2026-12-13T17:30:00",
+    "Mekan":  "Alsancak Atatürk Spor Salonu",
+    "Aciklama":  "Sultanlar Ligi voleybol derbisi."
+},
+{
+    "Id":  30,
+    "Ad":  "20. Şehit Asteğmen Kubilay Yol Koşusu",
+    "Kategori":  "Spor",
+    "Ilce":  "Menemen",
+    "Fiyat":  0,
+    "Tarih":  "2026-12-23T10:00:00",
+    "Mekan":  "Menemen",
+    "Aciklama":  "Geleneksel anma yol koşusu, katılım ücretsiz."
+},
+{
+    "Id":  31,
+    "Ad":  "Karşıyaka Basket - Tofaş",
+    "Kategori":  "Spor",
+    "Ilce":  "Karşıyaka",
+    "Fiyat":  300,
+    "Tarih":  "2026-12-26T19:00:00",
+    "Mekan":  "Karşıyaka Arena",
+    "Aciklama":  "Basketbol Süper Ligi maçı."
+},
+{
+    "Id":  32,
+    "Ad":  "Turkcell Süper Kupa Yarı Finali",
+    "Kategori":  "Spor",
+    "Ilce":  "Konak",
+    "Fiyat":  600,
+    "Tarih":  "2027-01-05T20:00:00",
+    "Mekan":  "Gürsel Aksel Stadyumu",
+    "Aciklama":  "Süper Kupa\u0027nın ikinci yarı final maçı İzmir\u0027de."
+},
+{
+    "Id":  33,
+    "Ad":  "3D Figür Boyama Workshop",
+    "Kategori":  "Workshop",
+    "Ilce":  "Konak",
+    "Fiyat":  600,
+    "Tarih":  "2026-11-03T19:00:00",
+    "Mekan":  "Sosyal Sanathane Alsancak",
+    "Aciklama":  "Hazır 3D figürleri boyayarak kendi tasarımını yap."
+},
+{
+    "Id":  34,
+    "Ad":  "Yetişkin Çikolata Atölyesi",
+    "Kategori":  "Workshop",
+    "Ilce":  "Konak",
+    "Fiyat":  1727,
+    "Tarih":  "2026-12-19T16:00:00",
+    "Mekan":  "Kahve Dünyası Alsancak Tekel Fabrikası",
+    "Aciklama":  "Kendi çikolatanı yapmayı öğren, yaptıklarını eve götür."
+},
+{
+    "Id":  35,
+    "Ad":  "Yenilmez",
+    "Kategori":  "Tiyatro",
+    "Ilce":  "Çeşme",
+    "Fiyat":  200,
+    "Tarih":  "2026-12-05T20:30:00",
+    "Mekan":  "Çeşme Çakabey Kültür Merkezi",
+    "Aciklama":  "İzmir Şehir Tiyatroları turne oyunu."
+},
+{
+    "Id":  36,
+    "Ad":  "İzBB Aliağa Türk Halk Müziği Koro Konseri",
+    "Kategori":  "Konser",
+    "Ilce":  "Aliağa",
+    "Fiyat":  0,
+    "Tarih":  "2026-12-05T20:00:00",
+    "Mekan":  "Aliağa Tüpraş Halk Eğitim Merkezi Konser Salonu",
+    "Aciklama":  "Türk halk müziği koro konseri, ücretsiz."
+},
+{
+    "Id":  37,
+    "Ad":  "İtalyan Gecesi - Genç Yetenekler",
+    "Kategori":  "Konser",
+    "Ilce":  "Konak",
+    "Fiyat":  150,
+    "Tarih":  "2026-12-09T20:00:00",
+    "Mekan":  "Elhamra Sahnesi",
+    "Aciklama":  "İZDOB\u0027un genç sanatçılarından İtalyan opera aryaları."
+},
+{
+    "Id":  38,
+    "Ad":  "İzmir Devlet Klasik Türk Müziği Korosu",
+    "Kategori":  "Konser",
+    "Ilce":  "Bornova",
+    "Fiyat":  100,
+    "Tarih":  "2026-12-10T20:00:00",
+    "Mekan":  "Bornova Kültür ve Sanat Merkezi Rakım Elkutlu Salonu",
+    "Aciklama":  "Klasik Türk müziği eserlerinden oluşan konser."
+},
+{
+    "Id":  39,
+    "Ad":  "Cem Adrian Konseri",
+    "Kategori":  "Konser",
+    "Ilce":  "Konak",
+    "Fiyat":  900,
+    "Tarih":  "2026-12-10T21:00:00",
+    "Mekan":  "Ahmed Adnan Saygun Sanat Merkezi",
+    "Aciklama":  "Cem Adrian sevilen şarkılarıyla AASSM\u0027de."
+},
+{
+    "Id":  40,
+    "Ad":  "Bir Şehnaz Oyun",
+    "Kategori":  "Tiyatro",
+    "Ilce":  "Konak",
+    "Fiyat":  150,
+    "Tarih":  "2026-12-12T20:00:00",
+    "Mekan":  "İsmet İnönü Sanat Merkezi",
+    "Aciklama":  "Ordu Büyükşehir Belediyesi Karadeniz Tiyatrosu konuk oyunu."
+}]
